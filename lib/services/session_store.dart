@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../blocs/auth_state.dart';
@@ -14,10 +13,13 @@ class SessionStore {
 
   const SessionStore([this._storage = const FlutterSecureStorage()]);
 
-  Future<void> save(AuthSuccess user) => _storage.write(
-    key: _key,
-    value: jsonEncode({'username': user.username, 'email': user.email}),
-  );
+  /// Best effort: if storage fails the user just logs in again next time.
+  Future<void> save(AuthSuccess user) => _storage
+      .write(
+        key: _key,
+        value: jsonEncode({'username': user.username, 'email': user.email}),
+      )
+      .catchError((Object _) {});
 
   /// The saved user, or null. Broken or unreadable data means "logged out".
   Future<AuthSuccess?> read() async {
@@ -26,14 +28,13 @@ class SessionStore {
       if (raw == null) return null;
       final json = jsonDecode(raw) as Map<String, dynamic>;
       return AuthSuccess(json['username'] as String, json['email'] as String);
-    } on PlatformException {
-      return null; // e.g. KeyStore reset after a device restore
-    } on FormatException {
-      return null;
-    } on TypeError {
+    } catch (_) {
+      // Runs before runApp(): any failure (KeyStore reset after a restore,
+      // browser crypto unavailable, bad JSON) must mean "logged out", never
+      // a crash on cold start.
       return null;
     }
   }
 
-  Future<void> clear() => _storage.delete(key: _key);
+  Future<void> clear() => _storage.delete(key: _key).catchError((Object _) {});
 }
