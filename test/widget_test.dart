@@ -109,4 +109,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('1 saved for later'), findsOneWidget);
   });
+
+  testWidgets('search filters only after the 300 ms debounce', (tester) async {
+    await pumpSignedIn(tester, await freshApp());
+    await tester.enterText(find.byType(TextField).first, 'lamp');
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('6 items'), findsOneWidget); // not filtered yet
+
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(find.text('1 item'), findsOneWidget);
+  });
 }

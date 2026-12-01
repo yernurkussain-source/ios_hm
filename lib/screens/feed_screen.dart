@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../data/catalog.dart';
@@ -36,6 +38,22 @@ class _FeedScreenState extends State<FeedScreen> {
   String selectedMood = 'All';
   String query = '';
   SortOrder sort = SortOrder.popular;
+  Timer? _debounce;
+
+  /// Search runs 300 ms after the user stops typing, not on every key.
+  void onSearchChanged(String value) {
+    _debounce?.cancel();
+    _debounce = Timer(
+      const Duration(milliseconds: 300),
+      () => setState(() => query = value),
+    );
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
 
   List<Product> get shown {
     final q = query.toLowerCase();
@@ -75,7 +93,7 @@ class _FeedScreenState extends State<FeedScreen> {
           children: [
             Expanded(
               child: TextField(
-                onChanged: (value) => setState(() => query = value),
+                onChanged: onSearchChanged,
                 textInputAction: TextInputAction.search,
                 decoration: const InputDecoration(
                   hintText: 'Search products',
@@ -128,7 +146,8 @@ class _FeedScreenState extends State<FeedScreen> {
         // 4. Products.
         _SectionHeader(
           title: 'Explore products',
-          trailing: '${products.length} items',
+          trailing:
+              '${products.length} ${products.length == 1 ? 'item' : 'items'}',
         ),
         const SizedBox(height: 12),
         if (products.isEmpty)
