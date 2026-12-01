@@ -1,13 +1,27 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../services/session_store.dart';
 import '../services/user_repository.dart';
 import 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
   /// [users] is null on web, where SQLite isn't available.
-  AuthCubit({this._users}) : super(const AuthInitial());
+  /// [restored] is the user remembered from the last run (secure storage).
+  AuthCubit({this._users, this._session, AuthSuccess? restored})
+    : super(restored ?? const AuthInitial());
 
   final UserRepository? _users;
+  final SessionStore? _session;
+
+  /// One place for "remember me": every login/register success is saved,
+  /// logout (back to AuthInitial) forgets it.
+  @override
+  void onChange(Change<AuthState> change) {
+    super.onChange(change);
+    final next = change.nextState;
+    if (next is AuthSuccess) _session?.save(next);
+    if (next is AuthInitial) _session?.clear();
+  }
 
   bool get canRegister => _users != null;
 

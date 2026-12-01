@@ -7,6 +7,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'blocs/auth_cubit.dart';
 import 'blocs/cart_bloc.dart';
 import 'screens/login_screen.dart';
+import 'blocs/auth_state.dart';
+import 'screens/root_screen.dart';
+import 'services/session_store.dart';
 import 'services/user_repository.dart';
 import 'providers/cart_provider.dart';
 import 'providers/diary_provider.dart';
@@ -28,14 +31,32 @@ Future<void> main() async {
     TargetPlatform.macOS,
   };
   final hasSqlite = !kIsWeb && sqlitePlatforms.contains(defaultTargetPlatform);
-  runApp(MoodCartApp(prefs: prefs, users: hasSqlite ? UserRepository() : null));
+  // Remembered login (encrypted): reopening the app skips the login screen.
+  const session = SessionStore();
+  final restoredUser = await session.read();
+  runApp(
+    MoodCartApp(
+      prefs: prefs,
+      users: hasSqlite ? UserRepository() : null,
+      session: session,
+      restoredUser: restoredUser,
+    ),
+  );
 }
 
 class MoodCartApp extends StatelessWidget {
   final SharedPreferences prefs;
   final UserRepository? users;
+  final SessionStore? session;
+  final AuthSuccess? restoredUser;
 
-  const MoodCartApp({super.key, required this.prefs, this.users});
+  const MoodCartApp({
+    super.key,
+    required this.prefs,
+    this.users,
+    this.session,
+    this.restoredUser,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +71,10 @@ class MoodCartApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => SettingsProvider(prefs)),
         ChangeNotifierProvider(create: (_) => NotesProvider(prefs)),
         ChangeNotifierProvider(create: (_) => DiaryProvider(prefs)),
-        BlocProvider(create: (_) => AuthCubit(users: users)),
+        BlocProvider(
+          create: (_) =>
+              AuthCubit(users: users, session: session, restored: restoredUser),
+        ),
         BlocProvider(
           create: (context) => CartBloc(context.read<CartProvider>()),
         ),
@@ -63,7 +87,7 @@ class MoodCartApp extends StatelessWidget {
           theme: buildAppTheme(),
           darkTheme: buildAppTheme(dark: true),
           themeMode: darkMode ? ThemeMode.dark : ThemeMode.light,
-          home: const LoginScreen(),
+          home: restoredUser == null ? const LoginScreen() : const RootScreen(),
         ),
       ),
     );
