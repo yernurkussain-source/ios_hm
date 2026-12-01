@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'blocs/auth_cubit.dart';
 import 'blocs/cart_bloc.dart';
+import 'screens/deep_link_screen.dart';
 import 'screens/login_screen.dart';
 import 'blocs/auth_state.dart';
 import 'screens/root_screen.dart';
@@ -87,6 +88,7 @@ class MoodCartApp extends StatelessWidget {
           theme: buildAppTheme(),
           darkTheme: buildAppTheme(dark: true),
           themeMode: darkMode ? ThemeMode.dark : ThemeMode.light,
+          onGenerateRoute: deepLinkRoute, // narxoz://store/product/{id}
           home: restoredUser == null ? const LoginScreen() : const RootScreen(),
         ),
       ),

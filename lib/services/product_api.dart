@@ -23,15 +23,31 @@ class ProductApi {
   final http.Client _client;
   final Duration timeout;
 
-  Future<List<Product>> fetchProducts() async {
+  Future<List<Product>> fetchProducts() => _get(
+    url,
+    (json) => (json! as List<dynamic>)
+        .map((e) => Product.fromJson(e as Map<String, dynamic>))
+        .toList(),
+  );
+
+  /// One product, e.g. for a deep link narxoz://store/product/{id}.
+  Future<Product> fetchProduct(int id) =>
+      _get(url.replace(path: '${url.path}/$id'), (json) {
+        if (json == null) throw const ApiException('Product not found.');
+        return Product.fromJson(json as Map<String, dynamic>);
+      });
+
+  /// GET + status codes + timeout, mapped to messages a user can read.
+  /// [parse] runs inside the try, so a wrong JSON shape is reported too.
+  /// An empty 200 body (FakeStore's "unknown id") is passed as null.
+  Future<T> _get<T>(Uri uri, T Function(Object? json) parse) async {
     try {
-      final response = await _client.get(url).timeout(timeout);
+      final response = await _client.get(uri).timeout(timeout);
       switch (response.statusCode) {
         case 200:
-          final data = jsonDecode(response.body) as List<dynamic>;
-          return data
-              .map((e) => Product.fromJson(e as Map<String, dynamic>))
-              .toList();
+          return parse(
+            response.body.trim().isEmpty ? null : jsonDecode(response.body),
+          );
         case 404:
           throw const ApiException('Products not found (404).');
         case >= 500:

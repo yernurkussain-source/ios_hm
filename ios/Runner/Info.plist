@@ -72,5 +72,18 @@
 	<string>MoodCart opens your photo library so you can add pictures to your Photo Diary.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>MoodCart tags Photo Diary entries with the place where the photo was taken.</string>
+	<key>FlutterDeepLinkingEnabled</key>
+	<true/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>kz.narxoz.store</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>narxoz</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>
