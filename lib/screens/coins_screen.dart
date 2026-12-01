@@ -281,11 +281,14 @@ class _CheckInCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Text(
-                  'Daily check-in',
-                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                const Expanded(
+                  child: Text(
+                    'Daily check-in',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                  ),
                 ),
-                const Spacer(),
                 const Icon(
                   Icons.local_fire_department_rounded,
                   color: accent,
@@ -299,14 +302,19 @@ class _CheckInCard extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+                // Equal share for 7 days; shrink on narrow phones.
                 for (var day = 1; day <= 7; day++)
-                  _DayDot(
-                    day: day,
-                    reward: ShopState.checkInReward(day),
-                    collected: day <= collected,
-                    isNext: !done && day == next,
+                  Expanded(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: _DayDot(
+                        day: day,
+                        reward: ShopState.checkInReward(day),
+                        collected: day <= collected,
+                        isNext: !done && day == next,
+                      ),
+                    ),
                   ),
               ],
             ),

@@ -198,15 +198,29 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     Row(
                       children: [
                         Icon(Icons.star_rounded, color: context.palette.ink),
-                        Text(
-                          ' ${p.rating}',
-                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        Expanded(
+                          child: Text.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: ' ${p.rating}',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                TextSpan(
+                                  text: ' (${p.reviewCount} reviews)',
+                                  style: TextStyle(
+                                    color: context.palette.muted,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
-                        Text(
-                          ' (${p.reviewCount} reviews)',
-                          style: TextStyle(color: context.palette.muted),
-                        ),
-                        const Spacer(),
+                        const SizedBox(width: 8),
                         Text(
                           money(p.price),
                           style: TextStyle(

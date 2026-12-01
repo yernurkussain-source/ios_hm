@@ -186,24 +186,34 @@ class _ListRow extends StatelessWidget {
         overflow: TextOverflow.ellipsis,
         style: const TextStyle(fontWeight: FontWeight.w700),
       ),
-      subtitle: Row(
-        children: [
-          _Tag(product.category),
-          const SizedBox(width: 8),
-          Icon(Icons.star_rounded, size: 16, color: context.palette.ink),
-          Text(' ${product.rating}'),
-        ],
+      // Wrap (not Row): on narrow phones the pieces move to a new line
+      // instead of overflowing.
+      subtitle: Padding(
+        padding: const EdgeInsets.only(top: 4),
+        child: Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            _Tag(product.category),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.star_rounded, size: 16, color: context.palette.ink),
+                Text(' ${product.rating}'),
+              ],
+            ),
+            Text(
+              money(product.price),
+              style: TextStyle(
+                fontWeight: FontWeight.w800,
+                color: context.palette.ink,
+              ),
+            ),
+          ],
+        ),
       ),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            money(product.price),
-            style: const TextStyle(fontWeight: FontWeight.w800),
-          ),
-          _CartToggle(product),
-        ],
-      ),
+      trailing: _CartToggle(product),
     );
   }
 }

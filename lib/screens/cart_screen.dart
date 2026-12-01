@@ -215,8 +215,15 @@ class _Summary extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
         children: [
-          Text(label, style: TextStyle(color: context.palette.muted)),
-          const Spacer(),
+          Expanded(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: context.palette.muted),
+            ),
+          ),
+          const SizedBox(width: 12),
           Text(value, style: style),
         ],
       ),
