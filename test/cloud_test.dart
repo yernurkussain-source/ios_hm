@@ -9,7 +9,7 @@ import 'package:final_project/models/product.dart';
 import 'package:final_project/screens/cloud_screen.dart';
 import 'package:final_project/screens/product_detail_screen.dart';
 import 'package:final_project/services/product_api.dart';
-import 'package:final_project/state/shop_state.dart';
+import 'package:final_project/providers/shop_state.dart';
 
 const _json = {
   'id': 7,

@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:final_project/blocs/cart_bloc.dart';
 import 'package:final_project/data/catalog.dart';
-import 'package:final_project/state/cart_provider.dart';
+import 'package:final_project/providers/cart_provider.dart';
 
 import 'widget_test.dart' show freshApp, pumpSignedIn;
 

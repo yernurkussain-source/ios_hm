@@ -3,8 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../blocs/auth_cubit.dart';
 import '../blocs/auth_state.dart';
-import '../state/settings_provider.dart';
-import '../state/shop_state.dart';
+import '../providers/settings_provider.dart';
+import '../providers/shop_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/coin.dart';
 import 'login_screen.dart';

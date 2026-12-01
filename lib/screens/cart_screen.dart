@@ -5,7 +5,7 @@ import '../blocs/cart_bloc.dart';
 import '../blocs/cart_event.dart';
 import '../blocs/cart_state.dart';
 import '../data/catalog.dart';
-import '../state/shop_state.dart';
+import '../providers/shop_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/coin.dart';
 import '../widgets/coin_reward_sheet.dart';

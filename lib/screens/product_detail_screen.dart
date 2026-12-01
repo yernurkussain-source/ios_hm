@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../data/catalog.dart';
 import '../models/product.dart';
-import '../state/shop_state.dart';
+import '../providers/shop_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/coin.dart';
 import '../widgets/glass.dart';
@@ -159,7 +159,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
                 decoration: BoxDecoration(
                   color: context.palette.canvas,
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(32),
+                  ),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

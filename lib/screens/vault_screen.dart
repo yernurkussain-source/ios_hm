@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../state/notes_provider.dart';
-import '../state/settings_provider.dart';
+import '../providers/notes_provider.dart';
+import '../providers/settings_provider.dart';
 import '../theme/app_theme.dart';
 
 /// LAB 11: Offline-First Notes & Settings Vault.

@@ -11,7 +11,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
 import '../models/diary_entry.dart';
-import '../state/diary_provider.dart';
+import '../providers/diary_provider.dart';
 import '../theme/app_theme.dart';
 
 /// LAB 13: Narxoz Geotagged Photo Diary.
@@ -61,7 +61,10 @@ class _PhotoDiaryScreenState extends State<PhotoDiaryScreen> {
         // "Don't ask again": the system dialog never shows again.
         return toast(
           'Camera is blocked. Allow it in Settings.',
-          action: SnackBarAction(label: 'SETTINGS', onPressed: openAppSettings),
+          action: const SnackBarAction(
+            label: 'SETTINGS',
+            onPressed: openAppSettings,
+          ),
         );
       }
       if (!status.isGranted) return toast('Camera permission denied.');
@@ -138,7 +141,7 @@ class _PhotoDiaryScreenState extends State<PhotoDiaryScreen> {
       if (permission == LocationPermission.deniedForever) {
         return toast(
           'Location is blocked. Allow it in Settings.',
-          action: SnackBarAction(
+          action: const SnackBarAction(
             label: 'SETTINGS',
             onPressed: Geolocator.openAppSettings,
           ),

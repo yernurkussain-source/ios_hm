@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../state/cart_provider.dart';
+import '../providers/cart_provider.dart';
 import 'cart_event.dart';
 import 'cart_state.dart';
 

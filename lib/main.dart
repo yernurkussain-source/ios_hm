@@ -8,10 +8,11 @@ import 'blocs/auth_cubit.dart';
 import 'blocs/cart_bloc.dart';
 import 'screens/login_screen.dart';
 import 'services/user_repository.dart';
-import 'state/cart_provider.dart';
-import 'state/diary_provider.dart';
-import 'state/notes_provider.dart';
-import 'state/settings_provider.dart';
+import 'providers/cart_provider.dart';
+import 'providers/diary_provider.dart';
+import 'providers/notes_provider.dart';
+import 'providers/settings_provider.dart';
+import 'providers/shop_state.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
@@ -42,6 +43,10 @@ class MoodCartApp extends StatelessWidget {
       providers: [
         Provider.value(value: prefs),
         ChangeNotifierProvider(create: (_) => CartProvider(prefs)),
+        ChangeNotifierProvider(
+          create: (context) =>
+              ShopState(cart: context.read<CartProvider>(), prefs: prefs),
+        ),
         ChangeNotifierProvider(create: (_) => SettingsProvider(prefs)),
         ChangeNotifierProvider(create: (_) => NotesProvider(prefs)),
         ChangeNotifierProvider(create: (_) => DiaryProvider(prefs)),

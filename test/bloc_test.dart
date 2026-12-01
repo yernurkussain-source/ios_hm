@@ -8,7 +8,7 @@ import 'package:final_project/blocs/cart_event.dart';
 import 'package:final_project/data/catalog.dart';
 import 'package:final_project/screens/login_screen.dart';
 import 'package:final_project/screens/root_screen.dart';
-import 'package:final_project/state/cart_provider.dart';
+import 'package:final_project/providers/cart_provider.dart';
 
 import 'widget_test.dart' show freshApp, pumpSignedIn;
 

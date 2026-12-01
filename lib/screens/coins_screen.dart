@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../data/catalog.dart';
 import '../models/coins.dart';
-import '../state/shop_state.dart';
+import '../providers/shop_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/coin.dart';
 import '../widgets/coin_reward_sheet.dart';
@@ -81,7 +81,7 @@ class CoinsScreen extends StatelessWidget {
             if (shop.history.isEmpty)
               Card(
                 child: Padding(
-                  padding: EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(20),
                   child: Text(
                     'No coins yet — start with today\'s check-in!',
                     textAlign: TextAlign.center,

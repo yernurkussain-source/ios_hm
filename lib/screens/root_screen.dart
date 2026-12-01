@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../blocs/cart_bloc.dart';
 import '../blocs/cart_state.dart';
 import '../models/product.dart';
-import '../state/cart_provider.dart';
-import '../state/shop_state.dart';
+import '../providers/shop_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/glass.dart';
 import '../widgets/coin.dart';
@@ -50,16 +48,8 @@ class _RootScreenState extends State<RootScreen> {
   @override
   void initState() {
     super.initState();
-    shop = ShopState(
-      cart: context.read<CartProvider>(),
-      prefs: context.read<SharedPreferences>(),
-    );
-  }
-
-  @override
-  void dispose() {
-    shop.dispose();
-    super.dispose();
+    // App-wide store from main.dart (survives logout/login and deep links).
+    shop = context.read<ShopState>();
   }
 
   void selectTab(int index) {

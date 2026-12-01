@@ -9,10 +9,10 @@ import 'package:final_project/main.dart';
 import 'package:final_project/models/coins.dart';
 import 'package:final_project/models/note_item.dart';
 import 'package:final_project/models/product.dart';
-import 'package:final_project/state/cart_provider.dart';
-import 'package:final_project/state/notes_provider.dart';
-import 'package:final_project/state/settings_provider.dart';
-import 'package:final_project/state/shop_state.dart';
+import 'package:final_project/providers/cart_provider.dart';
+import 'package:final_project/providers/notes_provider.dart';
+import 'package:final_project/providers/settings_provider.dart';
+import 'package:final_project/providers/shop_state.dart';
 
 import 'widget_test.dart' show pumpSignedIn;
 

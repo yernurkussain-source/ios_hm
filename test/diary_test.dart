@@ -7,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:final_project/main.dart';
 import 'package:final_project/models/diary_entry.dart';
 import 'package:final_project/screens/photo_diary_screen.dart';
-import 'package:final_project/state/diary_provider.dart';
+import 'package:final_project/providers/diary_provider.dart';
 
 import 'widget_test.dart' show pumpSignedIn;
 

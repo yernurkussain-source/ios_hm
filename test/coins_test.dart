@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:final_project/data/catalog.dart';
 import 'package:final_project/models/coins.dart';
-import 'package:final_project/state/shop_state.dart';
+import 'package:final_project/providers/shop_state.dart';
 
 void main() {
   late DateTime now;
