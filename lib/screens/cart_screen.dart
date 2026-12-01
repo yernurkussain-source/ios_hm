@@ -40,7 +40,6 @@ class CartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bloc = context.read<CartBloc>();
     return BlocBuilder<CartBloc, CartState>(
       builder: (context, cart) => Scaffold(
         appBar: AppBar(
@@ -48,7 +47,8 @@ class CartScreen extends StatelessWidget {
           actions: [
             if (cart.items.isNotEmpty)
               TextButton(
-                onPressed: () => bloc.add(const ClearCartEvent()),
+                onPressed: () =>
+                    context.read<CartBloc>().add(const ClearCartEvent()),
                 child: const Text('Clear All'),
               ),
             const SizedBox(width: 8),
@@ -77,9 +77,12 @@ class CartScreen extends StatelessWidget {
                     child: _CartItem(
                       productId: item.key,
                       quantity: item.value,
-                      onChange: (diff) =>
-                          bloc.add(ChangeQuantityEvent(item.key, diff)),
-                      onRemove: () => bloc.add(RemoveProductEvent(item.key)),
+                      onChange: (diff) => context.read<CartBloc>().add(
+                        ChangeQuantityEvent(item.key, diff),
+                      ),
+                      onRemove: () => context.read<CartBloc>().add(
+                        RemoveProductEvent(item.key),
+                      ),
                     ),
                   ),
                 const SizedBox(height: 8),

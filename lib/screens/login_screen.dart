@@ -123,7 +123,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         textAlign: TextAlign.center,
                         style: TextStyle(color: context.palette.muted),
                       ),
-                      if (context.read<AuthCubit>().canRegister)
+                      if (context.select((AuthCubit auth) => auth.canRegister))
                         TextButton(
                           onPressed: loading
                               ? null
