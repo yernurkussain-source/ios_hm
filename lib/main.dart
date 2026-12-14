@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,10 +7,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'blocs/auth_cubit.dart';
 import 'blocs/cart_bloc.dart';
+import 'firebase_options.dart';
 import 'screens/deep_link_screen.dart';
 import 'screens/login_screen.dart';
 import 'blocs/auth_state.dart';
 import 'screens/root_screen.dart';
+import 'services/cloud_orders.dart';
 import 'services/session_store.dart';
 import 'services/user_repository.dart';
 import 'providers/cart_provider.dart';
@@ -35,6 +38,16 @@ Future<void> main() async {
   // Remembered login (encrypted): reopening the app skips the login screen.
   const session = SessionStore();
   final restoredUser = await session.read();
+  // Live orders to the courier app. Never block or crash the start:
+  // without Firebase the QR code still works.
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    ).timeout(const Duration(seconds: 5));
+    CloudOrders.enabled = true;
+  } catch (_) {
+    CloudOrders.enabled = false;
+  }
   runApp(
     MoodCartApp(
       prefs: prefs,
