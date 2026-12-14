@@ -27,6 +27,7 @@ and a geotagged photo diary — in light or dark mode.
 | **Notes Vault** | Notes, username and dark mode saved with `SharedPreferences` + JSON |
 | **Photo Diary** | Camera / gallery (`image_picker`), GPS (`geolocator`), runtime permissions, offline feed |
 | **Deep links** | `narxoz://store/product/{id}` opens the product (local or fetched from the API) |
+| **Courier handoff** | After checkout the order goes live to the courier app **MoodDrop** through **Firebase Firestore**; offline fallback: QR code + “Open MoodDrop” (`narxoz://delivery/import?d=…`) |
 | **Branding** | Custom app icon and native splash (light + dark) |
 
 ## 🏗️ Architecture
@@ -64,6 +65,7 @@ UI ──read()─▶ ShopState / SettingsProvider ──notifyListeners()──
 | Local storage | `shared_preferences`, `sqflite`, `flutter_secure_storage`, `path_provider` |
 | Device hardware | `image_picker`, `geolocator`, `permission_handler` |
 | Security | `crypto` (salted PBKDF2-SHA256 password hashes) |
+| Live orders to MoodDrop | `firebase_core`, `cloud_firestore`, `qr_flutter`, `url_launcher` |
 | Branding | `flutter_launcher_icons`, `flutter_native_splash` |
 
 ## 🚀 Run it
@@ -86,6 +88,22 @@ adb shell am start -a android.intent.action.VIEW -d "narxoz://store/product/101"
 ### Try GPS on the emulator
 
 Emulator ⋯ → *Location* → `43.238949, 76.889709` (Almaty) → **Set location**.
+
+## 🛵 MoodCart ↔ MoodDrop
+
+MoodCart is the shop (iOS), **MoodDrop Courier** is the delivery app (Android).
+They share one **Firebase Firestore** database, with a QR code as the offline fallback:
+
+1. Checkout in MoodCart → the order is written to the `orders` collection
+   (`services/cloud_orders.dart`). MoodDrop listens with `snapshots()` and shows
+   "🔔 New order from MoodCart" about a second later.
+2. No internet? The **Send to courier** sheet shows a QR code:
+   MoodDrop → *New orders* → scan icon → the order appears with a **MoodCart** label.
+3. Same phone? **Open MoodDrop** opens `narxoz://delivery/import?d=…` directly.
+
+Both ways carry the same base64url JSON (`services/courier_link.dart`).
+Prices are sent in USD (₸ ÷ 500). Firebase start is wrapped in `try/catch` +
+timeout, so the app never crashes without it.
 
 ## 🧪 Tests
 
