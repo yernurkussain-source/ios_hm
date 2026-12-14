@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../blocs/auth_cubit.dart';
+import '../blocs/auth_state.dart';
 import '../blocs/cart_bloc.dart';
 import '../blocs/cart_event.dart';
 import '../blocs/cart_state.dart';
@@ -9,6 +11,7 @@ import '../providers/shop_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/coin.dart';
 import '../widgets/coin_reward_sheet.dart';
+import '../widgets/courier_handoff_sheet.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/product_image.dart';
 
@@ -17,16 +20,38 @@ class CartScreen extends StatelessWidget {
 
   const CartScreen({super.key, required this.shop});
 
-  void checkout(BuildContext context) {
+  Future<void> checkout(BuildContext context) async {
+    // Remember the order before checkout() empties the cart:
+    // it is handed to the courier app (MoodDrop) afterwards.
+    final items = Map<int, int>.of(shop.cart);
+    final paid = shop.payable;
+    final auth = context.read<AuthCubit>().state;
+    final customer = auth is AuthSuccess ? auth.username : 'MoodCart customer';
+
     final bonus = shop.level.bonus;
     final result = shop.checkout();
     if (result.earned == 0) {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text('Demo checkout completed!')));
-      return;
+    } else {
+      await _showReward(context, result, bonus);
     }
-    showCoinReward(
+    if (items.isEmpty || !context.mounted) return;
+    await showCourierHandoff(
+      context,
+      items: items,
+      paidKzt: paid,
+      customer: customer,
+    );
+  }
+
+  Future<void> _showReward(
+    BuildContext context,
+    CheckoutResult result,
+    String bonus,
+  ) {
+    return showCoinReward(
       context,
       amount: result.earned,
       title: result.leveledUp

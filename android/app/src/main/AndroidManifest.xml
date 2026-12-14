@@ -59,5 +59,10 @@
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
         </intent>
+        <!-- "Open MoodDrop" button: narxoz://delivery/import?d=... -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="narxoz"/>
+        </intent>
     </queries>
 </manifest>
