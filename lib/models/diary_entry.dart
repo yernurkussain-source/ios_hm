@@ -1,5 +1,3 @@
-/// LAB 13: one geotagged photo. Location fields are null when GPS was not
-/// available or the user denied the permission.
 class DiaryEntry {
   final String id;
   final String photoPath;
@@ -46,12 +44,10 @@ class DiaryEntry {
         DateTime.tryParse(json['timestamp'] as String? ?? '') ?? DateTime(2000),
   );
 
-  /// 43.238949, 76.889709 → "43.2389° N, 76.8897° E".
   static String formatCoordinates(double lat, double lng) =>
       '${lat.abs().toStringAsFixed(4)}° ${lat >= 0 ? 'N' : 'S'}, '
       '${lng.abs().toStringAsFixed(4)}° ${lng >= 0 ? 'E' : 'W'}';
 
-  /// "2026-11-24 14:30:15".
   static String formatTime(DateTime t) {
     String two(int n) => n.toString().padLeft(2, '0');
     return '${t.year}-${two(t.month)}-${two(t.day)} '

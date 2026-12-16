@@ -39,15 +39,15 @@ void main() {
         grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount;
     expect(delegate.crossAxisCount, 2);
     expect(delegate.childAspectRatio, 0.72);
-    expect(tester.takeException(), isNull); // no RenderFlex overflow
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('pull-to-refresh adds a new item at the top', (tester) async {
     await tester.pumpWidget(app());
     await tester.fling(find.byType(ListView), const Offset(0, 400), 1000);
-    await tester.pump(); // start refresh
+    await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.textContaining('New drop'), findsNothing); // still loading
+    expect(find.textContaining('New drop'), findsNothing);
     await tester.pump(const Duration(milliseconds: 600));
     await tester.pumpAndSettle();
 
@@ -111,7 +111,7 @@ void main() {
     await tester.pump();
     await tester.tap(addButtons.first);
     await tester.pump();
-    expect(find.text('2'), findsOneWidget); // live AppBar badge
+    expect(find.text('2'), findsOneWidget);
     expect(find.byTooltip('Remove from Cart'), findsNWidgets(2));
 
     await tester.tap(find.byTooltip('Shopping cart'));

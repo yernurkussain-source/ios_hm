@@ -105,14 +105,11 @@ void registerProducts(Iterable<Product> products) {
   }
 }
 
-/// Full JSON of the non-catalog products among [ids] (API / pull-to-refresh
-/// items), so they can be restored after a cold start.
 List<Map<String, dynamic>> extraProductsJson(Iterable<int> ids) => [
   for (final id in ids)
     if (!catalog.any((p) => p.id == id)) productById(id).toJson(),
 ];
 
-/// Reads what [extraProductsJson] saved; bad data is ignored.
 void registerProductsJson(String? raw) {
   if (raw == null) return;
   try {

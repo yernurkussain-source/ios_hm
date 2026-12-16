@@ -14,7 +14,7 @@ import 'package:final_project/providers/shop_state.dart';
 const _json = {
   'id': 7,
   'title': 'White Gold Ring',
-  'price': 10, // int on purpose
+  'price': 10,
   'description': 'Classic ring',
   'category': 'jewelery',
   'image': 'https://fakestoreapi.com/img/ring.jpg',
@@ -113,7 +113,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('No internet connection.'), findsOneWidget);
 
-    online = true; // airplane mode off
+    online = true;
     await tester.tap(find.text('Retry Connection'));
     await tester.pumpAndSettle();
     expect(find.text('White Gold Ring'), findsOneWidget);

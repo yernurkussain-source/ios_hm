@@ -49,7 +49,6 @@ class Product {
     );
   }
 
-  /// Same shape as the API, so `Product.fromJson(p.toJson())` round-trips.
   Map<String, dynamic> toJson() => {
     'id': id,
     'title': title,

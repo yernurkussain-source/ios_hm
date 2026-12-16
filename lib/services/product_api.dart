@@ -30,16 +30,12 @@ class ProductApi {
         .toList(),
   );
 
-  /// One product, e.g. for a deep link narxoz://store/product/{id}.
   Future<Product> fetchProduct(int id) =>
       _get(url.replace(path: '${url.path}/$id'), (json) {
         if (json == null) throw const ApiException('Product not found.');
         return Product.fromJson(json as Map<String, dynamic>);
       });
 
-  /// GET + status codes + timeout, mapped to messages a user can read.
-  /// [parse] runs inside the try, so a wrong JSON shape is reported too.
-  /// An empty 200 body (FakeStore's "unknown id") is passed as null.
   Future<T> _get<T>(Uri uri, T Function(Object? json) parse) async {
     try {
       final response = await _client.get(uri).timeout(timeout);

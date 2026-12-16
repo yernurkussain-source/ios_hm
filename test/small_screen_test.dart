@@ -5,7 +5,6 @@ import 'package:final_project/theme/app_theme.dart';
 import 'package:final_project/widgets/coin_reward_sheet.dart';
 
 void main() {
-  // 360 x 640 dp: a small Android phone, where the sheet used to overflow.
   testWidgets('coin reward sheet fits a small phone', (tester) async {
     tester.view.physicalSize = const Size(720, 1280);
     tester.view.devicePixelRatio = 2;
@@ -33,6 +32,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Awesome!'), findsOneWidget);
-    expect(tester.takeException(), isNull); // no RenderFlex overflow
+    expect(tester.takeException(), isNull);
   });
 }

@@ -41,7 +41,6 @@ class ClearCartEvent extends CartEvent {
   const ClearCartEvent();
 }
 
-/// The cart changed outside the bloc (product page, checkout).
 class CartSyncedEvent extends CartEvent {
   const CartSyncedEvent();
 }

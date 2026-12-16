@@ -9,11 +9,9 @@ import 'package:final_project/main.dart';
 import 'package:final_project/screens/register_screen.dart';
 import 'package:final_project/services/user_repository.dart';
 
-/// A fresh SQLite database in memory (runs on the PC, no emulator needed).
 UserRepository memoryRepo() =>
     UserRepository(factory: databaseFactoryFfi, path: inMemoryDatabasePath);
 
-/// Collects every state the cubit emits while [action] runs.
 Future<List<AuthState>> statesOf(
   AuthCubit cubit,
   Future<void> Function() action,
@@ -53,7 +51,6 @@ void main() {
 
     test('the password itself is never stored', () async {
       final db = await databaseFactoryFfi.openDatabase(inMemoryDatabasePath);
-      // Same database file for repo and the raw query below.
       final repo = UserRepository(
         factory: _FixedFactory(db),
         path: inMemoryDatabasePath,
@@ -70,7 +67,6 @@ void main() {
       for (final row in rows) {
         expect(row.values.join(' '), isNot(contains('secret1')));
       }
-      // Same password, different salt → different hash.
       expect(rows[0]['password_hash'], isNot(rows[1]['password_hash']));
       await db.close();
     });
@@ -101,7 +97,6 @@ void main() {
         await errorFor('A', 'a@b.kz', '123456', '654321'),
         'Passwords do not match.',
       );
-      // Same error twice still emits (so the SnackBar shows again).
       expect(
         await errorFor('A', 'a@b.kz', '123456', '654321'),
         'Passwords do not match.',
@@ -178,7 +173,6 @@ void main() {
   });
 }
 
-/// Hands the repository an already-open database (to inspect raw rows).
 class _FixedFactory implements DatabaseFactory {
   _FixedFactory(this.db);
   final Database db;

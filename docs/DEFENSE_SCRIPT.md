@@ -74,28 +74,28 @@
 > Сұрақты естіген соң **Ctrl+P** басып, файлдың атын жазыңыз, содан кейін **Ctrl+G** басып, жол нөміріне өтіңіз.
 
 ### Q1 — `emit` / `notifyListeners` қайда шақырылады? Equatable не үшін керек?
-- **MoodCart:** `lib/blocs/cart_bloc.dart:15` → `emit(...)`, `lib/blocs/cart_state.dart:3` → `extends Equatable`, `:16` → `props`
-- **MoodDrop:** `lib/blocs/delivery_bloc.dart:77` → `emit(next)`, `lib/blocs/delivery_state.dart:7`, Provider: `lib/providers/orders_feed_provider.dart:56` → `notifyListeners()`
+- **MoodCart:** `lib/blocs/cart_bloc.dart:13` → `emit(...)`, `lib/blocs/cart_state.dart:3` → `extends Equatable`, `:15` → `props`
+- **MoodDrop:** `lib/blocs/delivery_bloc.dart:71` → `emit(next)`, `lib/blocs/delivery_state.dart:7`, Provider: `lib/providers/orders_feed_provider.dart:47` → `notifyListeners()`
 > "`emit` gives the UI a new **immutable** state. With **Equatable** states are compared by value: if the new state equals the old one, BlocBuilder doesn't rebuild. Immutability means nobody changes the state behind the bloc's back."
 
 ### Q2 — `onPressed` ішінде неге `read`, `watch` емес?
-- **MoodCart:** `lib/screens/catalog_screen.dart:313` → `onPressed: () => context.read<CartBloc>().add(...)`
-- **MoodDrop:** `lib/screens/delivery_proof_screen.dart:83` → `context.read<DeliveryBloc>()`, салыстыру үшін `lib/screens/orders_screen.dart:107` → `build` ішінде `context.watch<DeliveryBloc>()`
+- **MoodCart:** `lib/screens/catalog_screen.dart:311` → `onPressed: () => context.read<CartBloc>().add(...)`
+- **MoodDrop:** `lib/screens/delivery_proof_screen.dart:81` → `context.read<DeliveryBloc>()`, салыстыру үшін `lib/screens/orders_screen.dart:103` → `build` ішінде `context.watch<DeliveryBloc>()`
 > "In `onPressed` I only send one event, I don't need to listen. `read` reads once. `watch` subscribes the widget to changes, so it belongs in `build` — in a callback it would throw an error."
 
 ### Q3 — `(json['price'] as num).toDouble()` құлауды қалай болдырмайды?
 - **MoodCart:** `lib/models/product.dart:43`
-- **MoodDrop:** `lib/models/product.dart:22`
+- **MoodDrop:** `lib/models/product.dart:19`
 > "JSON has one number type. The server can send `109` — an int — or `109.95` — a double. `as double` throws on an int. `num` is the parent of both, so the cast always works, and `.toDouble()` gives a double."
 
 ### Q4 — API сервистегі `try/catch`: Wi-Fi өшсе экранда не болады, Retry қалай қалпына келтіреді?
-- **MoodCart:** `lib/services/product_api.dart:44` → `try`, `:60` → `on TimeoutException`, `:62` → `on http.ClientException` → `lib/screens/cloud_screen.dart:66` → `onRetry: load`, `:196` → «Retry Connection»
-- **MoodDrop:** `lib/services/api_service.dart:62` → `try`, `:72` → `SocketException`, `:74` → `TimeoutException` → `lib/screens/orders_screen.dart:103` → `onRetry`
+- **MoodCart:** `lib/services/product_api.dart:40` → `try`, `:56` → `on TimeoutException`, `:58` → `on http.ClientException` → `lib/screens/cloud_screen.dart:66` → `onRetry: load`, `:196` → «Retry Connection»
+- **MoodDrop:** `lib/services/api_service.dart:56` → `try`, `:66` → `SocketException`, `:68` → `TimeoutException` → `lib/screens/orders_screen.dart:100` → `onRetry`
 > "Without Wi-Fi the request throws. I catch it and turn it into a friendly message, so the screen shows an error view with a **Retry** button instead of crashing. Retry calls the same load function again: state goes back to Loading, and when the network is back — Success."
 
 ### Q5 — `main.dart`: тема мен кэш `runApp`-тан бұрын дискіден қалай жүктеледі?
-- **MoodCart:** `lib/main.dart:27` → `ensureInitialized()`, `:29` → `SharedPreferences.getInstance()`, `:51` → `runApp`. Себет: `lib/providers/cart_provider.dart:30–33` → `getString` → `jsonDecode`
-- **MoodDrop:** `lib/main.dart:25` → `ensureInitialized()`, `:29` → `StorageService.init()`, `:53` → `runApp`
+- **MoodCart:** `lib/main.dart:26` → `ensureInitialized()`, `:27` → `SharedPreferences.getInstance()`, `:44` → `runApp`. Себет: `lib/providers/cart_provider.dart:30–33` → `getString` → `jsonDecode`
+- **MoodDrop:** `lib/main.dart:25` → `ensureInitialized()`, `:27` → `StorageService.init()`, `:47` → `runApp`
 > "`ensureInitialized` lets me use plugins before the app starts. I `await` SharedPreferences, so the theme and cart are already in memory when `runApp` builds the first frame — no white flash, nothing lost after a force-kill. Every change is saved right away with `jsonEncode`."
 
 ### Екі жоба туралы қосымша сұрақтар

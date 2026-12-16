@@ -143,7 +143,6 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 onTap: () {
                   context.read<AuthCubit>().logout();
-                  // Back to login and drop every screen behind it.
                   Navigator.of(context).pushAndRemoveUntil(
                     MaterialPageRoute<void>(
                       builder: (_) => const LoginScreen(),

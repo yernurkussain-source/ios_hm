@@ -21,8 +21,6 @@ class CartScreen extends StatelessWidget {
   const CartScreen({super.key, required this.shop});
 
   Future<void> checkout(BuildContext context) async {
-    // Remember the order before checkout() empties the cart:
-    // it is handed to the courier app (MoodDrop) afterwards.
     final items = Map<int, int>.of(shop.cart);
     final paid = shop.payable;
     final auth = context.read<AuthCubit>().state;

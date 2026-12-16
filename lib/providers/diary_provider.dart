@@ -5,8 +5,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/diary_entry.dart';
 
-/// LAB 13: diary metadata saved offline as one JSON string (same idea as the
-/// Lab 11 notes). The photos themselves are files in the app folder.
 class DiaryProvider extends ChangeNotifier {
   static const diaryKey = 'photo_diary';
 
@@ -32,7 +30,7 @@ class DiaryProvider extends ChangeNotifier {
   }
 
   Future<void> add(DiaryEntry entry) {
-    _entries.insert(0, entry); // newest first
+    _entries.insert(0, entry);
     return _save();
   }
 

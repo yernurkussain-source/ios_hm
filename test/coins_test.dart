@@ -14,16 +14,16 @@ void main() {
   });
 
   test('daily check-in builds a streak and resets after a missed day', () {
-    expect(shop.checkIn(), 5); // day 1
-    expect(shop.checkIn(), 0); // only once per day
+    expect(shop.checkIn(), 5);
+    expect(shop.checkIn(), 0);
 
     now = now.add(const Duration(days: 1));
-    expect(shop.checkIn(), 10); // day 2
+    expect(shop.checkIn(), 10);
     expect(shop.activeStreak, 2);
 
-    now = now.add(const Duration(days: 2)); // missed a day
+    now = now.add(const Duration(days: 2));
     expect(shop.activeStreak, 0);
-    expect(shop.checkIn(), 5); // back to day 1
+    expect(shop.checkIn(), 5);
     expect(shop.coins, 20);
   });
 
@@ -34,20 +34,20 @@ void main() {
       now = now.add(const Duration(days: 1));
     }
     expect(total, 5 + 10 + 15 + 20 + 25 + 30 + 50);
-    expect(shop.daysInCycle, 0); // new cycle starts
+    expect(shop.daysInCycle, 0);
   });
 
   test('checkout earns cashback and redeems coins up to 30%', () {
     shop.coins = 500;
-    shop.addToCart(catalog.first); // 24 990 ₸
+    shop.addToCart(catalog.first);
     shop.setUseCoins(true);
 
-    expect(shop.maxRedeemable, 500); // 30% cap would allow 749
+    expect(shop.maxRedeemable, 500);
     expect(shop.coinDiscount, 5000);
 
     final result = shop.checkout();
     expect(result.spent, 500);
-    expect(result.earned, 19); // floor(19 990 / 1000)
+    expect(result.earned, 19);
     expect(shop.coins, 19);
     expect(shop.cart, isEmpty);
   });
@@ -65,7 +65,7 @@ void main() {
   test('level grows with lifetime coins', () {
     expect(shop.level.name, 'Bronze');
     final bag = Mission.all.firstWhere((m) => m.id == 'bag3');
-    shop.addToCart(catalog[3], quantity: 2); // 139 980 ₸ → 139 coins
+    shop.addToCart(catalog[3], quantity: 2);
     shop.checkout();
     shop.claimMission(bag);
     expect(shop.lifetimeCoins, greaterThanOrEqualTo(100));

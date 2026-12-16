@@ -11,8 +11,6 @@ import 'package:final_project/services/user_repository.dart';
 
 import 'widget_test.dart' show pumpSignedIn;
 
-/// Every screen is opened on a small phone, a big phone and a tablet.
-/// A RenderFlex overflow anywhere fails the test (zero-overflow rubric).
 const sizes = {
   'iPhone SE 320x568': Size(320, 568),
   'Pro Max 430x932': Size(430, 932),
@@ -26,7 +24,7 @@ Future<MoodCartApp> app({bool withCart = false}) async {
   });
   return MoodCartApp(
     prefs: await SharedPreferences.getInstance(),
-    users: UserRepository(), // only enables the "Create one" link
+    users: UserRepository(),
   );
 }
 
@@ -63,24 +61,21 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      // Catalog grid view.
       await tester.tap(find.text('Catalog').last);
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Grid view'));
       await tester.pumpAndSettle();
 
-      // Product detail (from the catalog grid).
       await tester.tap(find.text(catalog[0].title).first);
       await tester.pumpAndSettle();
       expect(find.byType(ProductDetailScreen), findsOneWidget);
       await tester.tap(find.byTooltip('Share'));
       await tester.pumpAndSettle();
-      await tester.tapAt(const Offset(10, 10)); // close the sheet
+      await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Back'));
       await tester.pumpAndSettle();
 
-      // Cart and coins wallet from the app bar.
       await tester.tap(find.byTooltip('Shopping cart'));
       await tester.pumpAndSettle();
       expect(find.text('Clear All'), findsOneWidget);

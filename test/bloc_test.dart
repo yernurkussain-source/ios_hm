@@ -59,7 +59,7 @@ void main() {
     await send(RemoveProductEvent(catalog[1].id));
     expect(bloc.state.items, {catalog[0].id: 1});
 
-    repository.add(catalog[2]); // product page / checkout path
+    repository.add(catalog[2]);
     await Future<void>.delayed(Duration.zero);
     expect(bloc.state.count, 2);
 
@@ -67,7 +67,7 @@ void main() {
     expect(bloc.state.items, isEmpty);
     expect(bloc.state.totalPrice, 0);
     await bloc.close();
-    repository.add(catalog[0]); // closed bloc no longer listens
+    repository.add(catalog[0]);
   });
 
   testWidgets('wrong login: spinner, red SnackBar, stays on login', (

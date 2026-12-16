@@ -5,16 +5,12 @@ import '../services/user_repository.dart';
 import 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
-  /// [users] is null on web, where SQLite isn't available.
-  /// [restored] is the user remembered from the last run (secure storage).
   AuthCubit({this._users, this._session, AuthSuccess? restored})
     : super(restored ?? const AuthInitial());
 
   final UserRepository? _users;
   final SessionStore? _session;
 
-  /// One place for "remember me": every login/register success is saved,
-  /// logout (back to AuthInitial) forgets it.
   @override
   void onChange(Change<AuthState> change) {
     super.onChange(change);
@@ -25,7 +21,6 @@ class AuthCubit extends Cubit<AuthState> {
 
   bool get canRegister => _users != null;
 
-  // Demo account from the lab task; works without the database.
   static const demoEmail = 'student@narxoz.kz';
   static const demoPassword = '123456';
   static const _delay = Duration(milliseconds: 1500);
@@ -77,8 +72,6 @@ class AuthCubit extends Cubit<AuthState> {
       _ => null,
     };
     if (problem != null) {
-      // Equatable skips a state equal to the current one; reset first so the
-      // same error shows its SnackBar again.
       emit(const AuthInitial());
       return emit(AuthError(problem));
     }

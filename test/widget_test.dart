@@ -6,7 +6,6 @@ import 'package:final_project/blocs/auth_cubit.dart';
 import 'package:final_project/main.dart';
 import 'package:final_project/screens/product_detail_screen.dart';
 
-/// Scrolls the feed until the product card is visible, then taps it.
 Future<void> openProduct(WidgetTester tester, String name) async {
   final feed = find
       .descendant(
@@ -20,13 +19,11 @@ Future<void> openProduct(WidgetTester tester, String name) async {
   await tester.pumpAndSettle();
 }
 
-/// In-memory SharedPreferences, like a fresh install.
 Future<MoodCartApp> freshApp() async {
   SharedPreferences.setMockInitialValues({});
   return MoodCartApp(prefs: await SharedPreferences.getInstance());
 }
 
-/// Pumps the app, logs in with the demo account and opens [tab].
 Future<void> pumpSignedIn(
   WidgetTester tester,
   MoodCartApp app, {
@@ -69,7 +66,6 @@ void main() {
         )
         .first;
 
-    // Complete object reached the detail screen.
     expect(find.byType(ProductDetailScreen), findsOneWidget);
     expect(find.text('24 990 ₸'), findsWidgets);
     await tester.scrollUntilVisible(
@@ -78,16 +74,13 @@ void main() {
       scrollable: detailList,
     );
 
-    // In-body back button.
     await tester.fling(detailList, const Offset(0, -1000), 2000);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Back to Products'));
     await tester.pumpAndSettle();
     expect(find.byType(ProductDetailScreen), findsNothing);
-    // Feed state (scroll position) survived the round trip.
     expect(find.text('Focus Headphones'), findsOneWidget);
 
-    // AppBar back icon.
     await openProduct(tester, 'Focus Headphones');
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
@@ -114,7 +107,7 @@ void main() {
     await pumpSignedIn(tester, await freshApp());
     await tester.enterText(find.byType(TextField).first, 'lamp');
     await tester.pump(const Duration(milliseconds: 100));
-    expect(find.text('6 items'), findsOneWidget); // not filtered yet
+    expect(find.text('6 items'), findsOneWidget);
 
     await tester.pump(const Duration(milliseconds: 250));
     expect(find.text('1 item'), findsOneWidget);

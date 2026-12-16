@@ -95,7 +95,7 @@ void main() {
 
     expect(find.byType(PhotoDiaryScreen), findsOneWidget);
     expect(find.text('No photo yet'), findsOneWidget);
-    expect(find.text('—'), findsNWidgets(5)); // no GPS yet
+    expect(find.text('—'), findsNWidgets(5));
 
     final list = find
         .descendant(
@@ -106,7 +106,6 @@ void main() {
     Future<void> scrollTo(Finder f) =>
         tester.scrollUntilVisible(f, 200, scrollable: list);
 
-    // Save without a photo is refused, nothing crashes.
     await scrollTo(find.text('Save Entry to Diary'));
     await tester.tap(find.text('Save Entry to Diary'));
     await tester.pump();

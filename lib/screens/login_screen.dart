@@ -35,9 +35,7 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       body: SafeArea(
         child: BlocConsumer<AuthCubit, AuthState>(
-          // Only while this screen is on top (not under Register).
           listenWhen: (_, _) => ModalRoute.of(context)?.isCurrent ?? true,
-          // One-time side effects only: SnackBar and navigation.
           listener: (context, state) {
             final messenger = ScaffoldMessenger.of(context)
               ..hideCurrentSnackBar();
@@ -59,7 +57,6 @@ class _LoginScreenState extends State<LoginScreen> {
               );
             }
           },
-          // Widgets only.
           builder: (context, state) {
             final loading = state is AuthLoading;
             return Center(

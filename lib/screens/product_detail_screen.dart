@@ -397,7 +397,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   }
 }
 
-/// LAB 9: swipeable photo carousel with page counter and animated dots.
 class _Gallery extends StatefulWidget {
   final Product product;
 
@@ -427,13 +426,11 @@ class _GalleryState extends State<_Gallery> {
                 height: 420,
                 radius: 0,
               );
-              // Only the first photo flies in from the list.
               return i == 0
                   ? Hero(tag: widget.product.heroTag, child: image)
                   : image;
             },
           ),
-          // Bottom 48: above the content sheet that overlaps by 32.
           Positioned(
             left: 0,
             right: 0,

@@ -303,7 +303,6 @@ class _CheckInCard extends StatelessWidget {
             const SizedBox(height: 16),
             Row(
               children: [
-                // Equal share for 7 days; shrink on narrow phones.
                 for (var day = 1; day <= 7; day++)
                   Expanded(
                     child: FittedBox(

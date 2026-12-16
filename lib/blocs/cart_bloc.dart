@@ -4,8 +4,6 @@ import '../providers/cart_provider.dart';
 import 'cart_event.dart';
 import 'cart_state.dart';
 
-/// Event-driven cart. CartProvider is its repository (data + disk), so there
-/// is only one cart in the app.
 class CartBloc extends Bloc<CartEvent, CartState> {
   final CartProvider _repository;
 

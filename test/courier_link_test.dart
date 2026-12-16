@@ -26,20 +26,25 @@ void main() {
     expect(json['a'], 'Zhandosov 55');
 
     final row = (json['i'] as List).single as List;
-    expect(row[0], first.title.length > 40 ? first.title.substring(0, 40) : first.title);
-    expect(row[1], closeTo(first.price / Product.kztPerUsd, 0.01)); // ₸ -> $
+    expect(
+      row[0],
+      first.title.length > 40 ? first.title.substring(0, 40) : first.title,
+    );
+    expect(row[1], closeTo(first.price / Product.kztPerUsd, 0.01));
     expect(row[2], 2);
     expect(json['t'], closeTo(first.price * 2 / Product.kztPerUsd, 0.01));
   });
 
   test('big carts are limited so the QR code stays scannable', () {
     final items = {for (final p in allProducts) p.id: 1};
-    final json = CourierLink.decode(CourierLink.build(
-      items: items,
-      paidKzt: 1000,
-      customer: 'a',
-      address: 'b',
-    ));
+    final json = CourierLink.decode(
+      CourierLink.build(
+        items: items,
+        paidKzt: 1000,
+        customer: 'a',
+        address: 'b',
+      ),
+    );
     expect((json['i'] as List).length, lessThanOrEqualTo(6));
   });
 }

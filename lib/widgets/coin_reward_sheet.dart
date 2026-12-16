@@ -75,7 +75,6 @@ class _CoinRewardSheetState extends State<_CoinRewardSheet>
                   return Stack(
                     alignment: Alignment.center,
                     children: [
-                      // Particles flying out of the coin.
                       for (var i = 0; i < 14; i++)
                         Transform.translate(
                           offset: Offset.fromDirection(
@@ -94,7 +93,6 @@ class _CoinRewardSheetState extends State<_CoinRewardSheet>
                             ),
                           ),
                         ),
-                      // Coin: pops in and spins once around its Y axis.
                       Transform(
                         alignment: Alignment.center,
                         transform: Matrix4.identity()

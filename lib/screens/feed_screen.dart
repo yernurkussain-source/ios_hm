@@ -40,7 +40,6 @@ class _FeedScreenState extends State<FeedScreen> {
   SortOrder sort = SortOrder.popular;
   Timer? _debounce;
 
-  /// Search runs 300 ms after the user stops typing, not on every key.
   void onSearchChanged(String value) {
     _debounce?.cancel();
     _debounce = Timer(
@@ -115,7 +114,6 @@ class _FeedScreenState extends State<FeedScreen> {
           onTap: () => widget.onOpenProduct(featured),
         ),
         const SizedBox(height: 26),
-        // 3. Mood filter.
         const _SectionHeader(title: 'Shop by mood'),
         const SizedBox(height: 12),
         SingleChildScrollView(
@@ -143,7 +141,6 @@ class _FeedScreenState extends State<FeedScreen> {
           ),
         ),
         const SizedBox(height: 26),
-        // 4. Products.
         _SectionHeader(
           title: 'Explore products',
           trailing:

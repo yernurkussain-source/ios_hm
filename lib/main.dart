@@ -23,23 +23,16 @@ import 'providers/shop_state.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
-  // Needed before using plugins (SharedPreferences) ahead of runApp().
   WidgetsFlutterBinding.ensureInitialized();
-  // Load saved settings first, so the first frame is already dark if needed.
   final prefs = await SharedPreferences.getInstance();
-  // sqflite runs on Android, iOS and macOS; elsewhere (web, Windows) only the
-  // demo login works.
   const sqlitePlatforms = {
     TargetPlatform.android,
     TargetPlatform.iOS,
     TargetPlatform.macOS,
   };
   final hasSqlite = !kIsWeb && sqlitePlatforms.contains(defaultTargetPlatform);
-  // Remembered login (encrypted): reopening the app skips the login screen.
   const session = SessionStore();
   final restoredUser = await session.read();
-  // Live orders to the courier app. Never block or crash the start:
-  // without Firebase the QR code still works.
   try {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
@@ -101,7 +94,7 @@ class MoodCartApp extends StatelessWidget {
           theme: buildAppTheme(),
           darkTheme: buildAppTheme(dark: true),
           themeMode: darkMode ? ThemeMode.dark : ThemeMode.light,
-          onGenerateRoute: deepLinkRoute, // narxoz://store/product/{id}
+          onGenerateRoute: deepLinkRoute,
           home: restoredUser == null ? const LoginScreen() : const RootScreen(),
         ),
       ),

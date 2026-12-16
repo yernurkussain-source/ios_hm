@@ -51,7 +51,7 @@ void main() {
     expect(prefs.getBool('app_theme_dark_mode'), isTrue);
     expect(prefs.getString('user_display_name'), 'Azamat');
 
-    final afterRestart = SettingsProvider(prefs); // new object, same disk
+    final afterRestart = SettingsProvider(prefs);
     expect(afterRestart.darkMode, isTrue);
     expect(afterRestart.displayName, 'Azamat');
   });
@@ -142,7 +142,6 @@ void main() {
     expect(find.text('3'), findsOneWidget);
   });
 
-  /// A product that only exists after an API call (not in the local catalog).
   Product cloudProduct() => Product.fromJson({
     'id': 7777,
     'title': 'Cloud Jacket',
@@ -158,7 +157,7 @@ void main() {
     registerProducts([jacket]);
     CartProvider(prefs).add(jacket, quantity: 2);
 
-    generatedProducts.clear(); // new process: nothing in memory
+    generatedProducts.clear();
     final afterRestart = CartProvider(prefs);
     expect(afterRestart.items, {7777: 2});
     expect(afterRestart.total, 50.0 * Product.kztPerUsd * 2);
@@ -171,11 +170,11 @@ void main() {
     registerProducts([jacket]);
 
     final shop = ShopState(clock: () => now, prefs: prefs);
-    shop.checkIn(); // +5
+    shop.checkIn();
     shop.toggleFavorite(catalog[0]);
     shop.toggleFavorite(jacket);
     final mission = Mission.all.firstWhere((m) => m.id == 'first_fav');
-    shop.claimMission(mission); // +10
+    shop.claimMission(mission);
 
     generatedProducts.clear();
     final again = ShopState(clock: () => now, prefs: prefs);
@@ -195,8 +194,8 @@ void main() {
       'shop_state': '{"coins": 42, "favorites": [${catalog[1].id}]}',
     });
     await pumpSignedIn(tester, MoodCartApp(prefs: prefs));
-    expect(find.text('2'), findsOneWidget); // cart badge
-    expect(find.text('42'), findsOneWidget); // coin pill
-    expect(find.text('1'), findsOneWidget); // favorites badge
+    expect(find.text('2'), findsOneWidget);
+    expect(find.text('42'), findsOneWidget);
+    expect(find.text('1'), findsOneWidget);
   });
 }

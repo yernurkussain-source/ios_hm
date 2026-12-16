@@ -6,10 +6,6 @@ import '../services/cloud_orders.dart';
 import '../services/courier_link.dart';
 import '../theme/app_theme.dart';
 
-/// After checkout: hand the order to the courier app (MoodDrop).
-/// - another phone: MoodDrop scans this QR code
-/// - same phone: "Open MoodDrop" opens the deep link
-/// - live: the order is also written to Firestore, MoodDrop shows it at once
 Future<void> showCourierHandoff(
   BuildContext context, {
   required Map<int, int> items,
@@ -48,7 +44,6 @@ class _HandoffSheetState extends State<_HandoffSheet> {
   final address = TextEditingController(text: 'Zhandosov St 55, Almaty');
   late final DateTime createdAt = DateTime.now();
 
-  /// null = sending, true = MoodDrop got it live, false = only the QR works.
   bool? live;
   String? sentAddress;
 
@@ -58,7 +53,6 @@ class _HandoffSheetState extends State<_HandoffSheet> {
     sendLive();
   }
 
-  /// Sends again only if the address changed (same order id -> update).
   Future<void> sendLive() async {
     if (!CloudOrders.enabled || sentAddress == address.text.trim()) return;
     sentAddress = address.text.trim();
@@ -78,7 +72,7 @@ class _HandoffSheetState extends State<_HandoffSheet> {
         paidKzt: widget.paidKzt,
         customer: widget.customer,
         address: address.text.trim(),
-        now: createdAt, // same order id while the address is edited
+        now: createdAt,
       );
 
   Future<void> openMoodDrop() async {
@@ -106,7 +100,7 @@ class _HandoffSheetState extends State<_HandoffSheet> {
           20,
           0,
           20,
-          20 + MediaQuery.viewInsetsOf(context).bottom, // keyboard
+          20 + MediaQuery.viewInsetsOf(context).bottom,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -126,7 +120,7 @@ class _HandoffSheetState extends State<_HandoffSheet> {
             const SizedBox(height: 12),
             TextField(
               controller: address,
-              onChanged: (_) => setState(() {}), // QR follows the address
+              onChanged: (_) => setState(() {}),
               onSubmitted: (_) => sendLive(),
               decoration: const InputDecoration(
                 hintText: 'Delivery address',
@@ -141,7 +135,7 @@ class _HandoffSheetState extends State<_HandoffSheet> {
                   return Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: Colors.white, // QR needs a light background
+                      color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: QrImageView(
@@ -162,7 +156,7 @@ class _HandoffSheetState extends State<_HandoffSheet> {
             const SizedBox(height: 8),
             OutlinedButton(
               onPressed: () {
-                sendLive(); // the address may have changed
+                sendLive();
                 Navigator.pop(context);
               },
               child: const Text('Done'),
@@ -174,7 +168,6 @@ class _HandoffSheetState extends State<_HandoffSheet> {
   }
 }
 
-/// "Sent live to couriers" / "Sending…" / "Scan the QR code".
 class _LiveStatus extends StatelessWidget {
   final bool? live;
 

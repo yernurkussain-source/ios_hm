@@ -75,7 +75,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
             );
           } else if (state is AuthSuccess) {
-            // Drop register + login screens: Back must not return to them.
             Navigator.of(context).pushAndRemoveUntil(
               MaterialPageRoute<void>(
                 builder: (_) =>

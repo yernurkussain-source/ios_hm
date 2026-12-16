@@ -5,7 +5,6 @@ import '../providers/notes_provider.dart';
 import '../providers/settings_provider.dart';
 import '../theme/app_theme.dart';
 
-/// LAB 11: Offline-First Notes & Settings Vault.
 class VaultScreen extends StatefulWidget {
   const VaultScreen({super.key});
 
@@ -19,7 +18,6 @@ class _VaultScreenState extends State<VaultScreen> {
   );
   final noteController = TextEditingController();
 
-  // Leave the field empty (hint shows) when the fallback name is in use.
   static String _savedName(String name) =>
       name == SettingsProvider.defaultName ? '' : name;
 
@@ -57,7 +55,6 @@ class _VaultScreenState extends State<VaultScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
-          // Header: loaded name or 'Guest User'.
           Text(
             'Hello, ${settings.displayName} 👋',
             style: const TextStyle(

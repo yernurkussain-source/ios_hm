@@ -48,7 +48,6 @@ class _RootScreenState extends State<RootScreen> {
   @override
   void initState() {
     super.initState();
-    // App-wide store from main.dart (survives logout/login and deep links).
     shop = context.read<ShopState>();
   }
 

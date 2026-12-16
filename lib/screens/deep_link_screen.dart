@@ -8,10 +8,6 @@ import '../services/product_api.dart';
 import '../widgets/empty_state.dart';
 import 'product_detail_screen.dart';
 
-/// Bonus: narxoz://store/product/{id}.
-///
-/// Android/iOS hand the link's path ("/product/101") to Flutter as a route
-/// name; [deepLinkRoute] turns it into a screen. Anything else → null.
 Route<void>? deepLinkRoute(RouteSettings settings, {ProductApi? api}) {
   final id = productIdFromLink(settings.name);
   if (id == null) return null;
@@ -21,7 +17,6 @@ Route<void>? deepLinkRoute(RouteSettings settings, {ProductApi? api}) {
   );
 }
 
-/// "/product/101" or "narxoz://store/product/101" → 101.
 int? productIdFromLink(String? link) {
   if (link == null) return null;
   final segments = Uri.tryParse(link)?.pathSegments ?? const [];
@@ -42,14 +37,13 @@ class DeepLinkScreen extends StatefulWidget {
 class _DeepLinkScreenState extends State<DeepLinkScreen> {
   late Future<Product> product = _load();
 
-  /// Local catalog first; otherwise it is a Cloud product: fetch it.
   Future<Product> _load() async {
     final local = allProducts.where((p) => p.id == widget.productId);
     if (local.isNotEmpty) return local.first;
     final fetched = await (widget.api ?? ProductApi()).fetchProduct(
       widget.productId,
     );
-    registerProducts([fetched]); // so the cart can find it
+    registerProducts([fetched]);
     return fetched;
   }
 

@@ -14,7 +14,6 @@ import '../models/diary_entry.dart';
 import '../providers/diary_provider.dart';
 import '../theme/app_theme.dart';
 
-/// LAB 13: Narxoz Geotagged Photo Diary.
 class PhotoDiaryScreen extends StatefulWidget {
   const PhotoDiaryScreen({super.key});
 
@@ -48,17 +47,12 @@ class _PhotoDiaryScreenState extends State<PhotoDiaryScreen> {
       );
   }
 
-  // ---------- Task 2: camera & gallery ----------
-
   Future<void> pickPhoto(ImageSource source) async {
-    // Android: CAMERA is declared in the manifest, so it must be granted
-    // before the camera opens. iOS asks by itself (NSCameraUsageDescription).
     final android = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
     if (source == ImageSource.camera && android) {
       final status = await Permission.camera.request();
       if (!mounted) return;
       if (status.isPermanentlyDenied) {
-        // "Don't ask again": the system dialog never shows again.
         return toast(
           'Camera is blocked. Allow it in Settings.',
           action: const SnackBarAction(
@@ -74,19 +68,19 @@ class _PhotoDiaryScreenState extends State<PhotoDiaryScreen> {
     try {
       file = await ImagePicker().pickImage(
         source: source,
-        imageQuality: 80, // JPEG compression
-        maxWidth: 1080, // resize big photos
+        imageQuality: 80,
+        maxWidth: 1080,
       );
     } on Exception {
       if (mounted) toast('Could not open the camera or gallery.', error: true);
       return;
     }
-    if (file == null || !mounted) return; // user cancelled
+    if (file == null || !mounted) return;
     setState(() {
       photoPath = file!.path;
       takenAt = DateTime.now();
     });
-    unawaited(fetchLocation()); // geotag automatically after capture
+    unawaited(fetchLocation());
   }
 
   void choosePhotoSource() {
@@ -118,8 +112,6 @@ class _PhotoDiaryScreenState extends State<PhotoDiaryScreen> {
       ),
     );
   }
-
-  // ---------- Task 1 + 3: permissions & GPS ----------
 
   Future<void> fetchLocation() async {
     if (locating) return;
@@ -187,12 +179,7 @@ class _PhotoDiaryScreenState extends State<PhotoDiaryScreen> {
     ),
   );
 
-  // ---------- Task 4: save to diary ----------
-
-  /// image_picker returns a cache file the OS may delete; keep a copy in the
-  /// app's own folder.
   Future<String> _keepPhoto(String path) async {
-    // shortcut: on web the path is a blob URL that dies on reload.
     if (kIsWeb) return path;
     final dir = await getApplicationDocumentsDirectory();
     final name =
@@ -253,12 +240,11 @@ class _PhotoDiaryScreenState extends State<PhotoDiaryScreen> {
     );
     if (ok != true || !mounted) return;
     await context.read<DiaryProvider>().delete(entry.id);
-    // Free the space too; the copy lives in our own folder.
     if (!kIsWeb) {
       try {
         await File(entry.photoPath).delete();
       } on FileSystemException {
-        // Already gone: nothing to clean up.
+        debugPrint('Photo file is already gone');
       }
     }
     if (mounted) toast('Entry deleted');
@@ -275,7 +261,6 @@ class _PhotoDiaryScreenState extends State<PhotoDiaryScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
-          // Preview box.
           GestureDetector(
             onTap: choosePhotoSource,
             child: ClipRRect(
@@ -327,7 +312,6 @@ class _PhotoDiaryScreenState extends State<PhotoDiaryScreen> {
           ),
           const SizedBox(height: 16),
 
-          // GPS readout.
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -449,7 +433,6 @@ class _PhotoDiaryScreenState extends State<PhotoDiaryScreen> {
                     borderRadius: BorderRadius.circular(12),
                     child: SizedBox.square(
                       dimension: 64,
-                      // cacheWidth: decode a small bitmap for the thumbnail.
                       child: LocalImage(
                         e.photoPath,
                         fit: BoxFit.cover,
@@ -509,7 +492,6 @@ class _InfoRow extends StatelessWidget {
   }
 }
 
-/// Image.file on phones; on web image_picker gives a blob URL instead.
 class LocalImage extends StatelessWidget {
   final String path;
   final BoxFit? fit;
