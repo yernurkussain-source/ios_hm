@@ -79,7 +79,7 @@
 > "`emit` gives the UI a new **immutable** state. With **Equatable** states are compared by value: if the new state equals the old one, BlocBuilder doesn't rebuild. Immutability means nobody changes the state behind the bloc's back."
 
 ### Q2 — `onPressed` ішінде неге `read`, `watch` емес?
-- **MoodCart:** `lib/screens/catalog_screen.dart:311` → `onPressed: () => context.read<CartBloc>().add(...)`
+- **MoodCart:** `lib/screens/catalog_screen.dart:302` → `onPressed: () => context.read<CartBloc>().add(...)`
 - **MoodDrop:** `lib/screens/delivery_proof_screen.dart:86` → `context.read<DeliveryBloc>()`, салыстыру үшін `lib/screens/orders_screen.dart:92` → `build` ішінде `context.watch<DeliveryBloc>()`
 > "In `onPressed` I only send one event, I don't need to listen. `read` reads once. `watch` subscribes the widget to changes, so it belongs in `build` — in a callback it would throw an error."
 
