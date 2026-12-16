@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../providers/shop_state.dart';
 
 import '../services/cloud_orders.dart';
 import '../services/courier_link.dart';
@@ -20,15 +23,27 @@ Future<void> showCourierHandoff(
   );
 }
 
+Future<void> showCourierTracking(BuildContext context, Uri order) {
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    backgroundColor: context.palette.surface,
+    builder: (_) => _HandoffSheet(saved: order),
+  );
+}
+
 class _HandoffSheet extends StatefulWidget {
   final Map<int, int> items;
   final double paidKzt;
   final String customer;
+  final Uri? saved;
 
   const _HandoffSheet({
-    required this.items,
-    required this.paidKzt,
-    required this.customer,
+    this.items = const {},
+    this.paidKzt = 0,
+    this.customer = '',
+    this.saved,
   });
 
   @override
@@ -36,7 +51,11 @@ class _HandoffSheet extends StatefulWidget {
 }
 
 class _HandoffSheetState extends State<_HandoffSheet> {
-  final address = TextEditingController(text: 'Zhandosov St 55, Almaty');
+  late final address = TextEditingController(
+    text: widget.saved == null
+        ? 'Zhandosov St 55, Almaty'
+        : CourierLink.decode(widget.saved!)['a'] as String,
+  );
   late final DateTime createdAt = DateTime.now();
 
   String? sentAddress;
@@ -51,9 +70,10 @@ class _HandoffSheetState extends State<_HandoffSheet> {
   }
 
   void send() {
-    if (sentAddress == address.text.trim()) return;
+    if (widget.saved != null || sentAddress == address.text.trim()) return;
     sentAddress = address.text.trim();
     CloudOrders.send(link);
+    context.read<ShopState>().saveLastOrder(link);
   }
 
   @override
@@ -62,13 +82,15 @@ class _HandoffSheetState extends State<_HandoffSheet> {
     super.dispose();
   }
 
-  Uri get link => CourierLink.build(
-    items: widget.items,
-    paidKzt: widget.paidKzt,
-    customer: widget.customer,
-    address: address.text.trim(),
-    now: createdAt,
-  );
+  Uri get link =>
+      widget.saved ??
+      CourierLink.build(
+        items: widget.items,
+        paidKzt: widget.paidKzt,
+        customer: widget.customer,
+        address: address.text.trim(),
+        now: createdAt,
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -84,9 +106,9 @@ class _HandoffSheetState extends State<_HandoffSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'Send to courier',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+            Text(
+              widget.saved == null ? 'Send to courier' : 'Track my order',
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 4),
             Text(
@@ -120,6 +142,7 @@ class _HandoffSheetState extends State<_HandoffSheet> {
             const SizedBox(height: 12),
             TextField(
               controller: address,
+              readOnly: widget.saved != null,
               onSubmitted: (_) => send(),
               decoration: const InputDecoration(
                 hintText: 'Delivery address',

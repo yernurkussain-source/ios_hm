@@ -37,6 +37,7 @@ class ShopState extends ChangeNotifier {
   int _orders = 0;
   final Set<String> _claimedMissions = {};
   final List<CoinEntry> history = [];
+  Uri? lastOrder;
 
   CoinLevel get level => CoinLevel.forCoins(lifetimeCoins);
   double get levelProgress {
@@ -177,6 +178,7 @@ class ShopState extends ChangeNotifier {
     'favorites': _favorites.toList(),
     'favoriteProducts': extraProductsJson(_favorites),
     'history': history.map((e) => e.toJson()).toList(),
+    'lastOrder': lastOrder?.toString(),
   };
 
   void _load() {
@@ -210,11 +212,18 @@ class ShopState extends ChangeNotifier {
           (e) => CoinEntry.fromJson(e as Map<String, dynamic>),
         ),
       );
+      final order = j['lastOrder'] as String?;
+      lastOrder = order == null ? null : Uri.parse(order);
     } on FormatException {
       return;
     } on TypeError {
       return;
     }
+  }
+
+  void saveLastOrder(Uri link) {
+    lastOrder = link;
+    notifyListeners();
   }
 
   static bool _sameDay(DateTime a, DateTime b) =>

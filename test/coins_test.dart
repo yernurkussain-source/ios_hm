@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:final_project/data/catalog.dart';
 import 'package:final_project/models/coins.dart';
@@ -70,5 +71,15 @@ void main() {
     shop.claimMission(bag);
     expect(shop.lifetimeCoins, greaterThanOrEqualTo(100));
     expect(shop.level.name, 'Silver');
+  });
+
+  test('last courier order survives an app restart', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final link = Uri.parse('narxoz://delivery/import?d=abc');
+
+    ShopState(prefs: prefs).saveLastOrder(link);
+
+    expect(ShopState(prefs: prefs).lastOrder, link);
   });
 }

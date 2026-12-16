@@ -7,6 +7,7 @@ import '../providers/settings_provider.dart';
 import '../providers/shop_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/coin.dart';
+import '../widgets/courier_handoff_sheet.dart';
 import 'login_screen.dart';
 import 'photo_diary_screen.dart';
 import 'vault_screen.dart';
@@ -96,6 +97,16 @@ class ProfileScreen extends StatelessWidget {
                 trailing: const Icon(Icons.chevron_right),
                 onTap: onOpenCart,
               ),
+              if (shop.lastOrder case final order?) ...[
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.local_shipping_outlined),
+                  title: const Text('Track my order'),
+                  subtitle: const Text('Live status from MoodDrop'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => showCourierTracking(context, order),
+                ),
+              ],
               const Divider(height: 1),
               SwitchListTile(
                 secondary: const Icon(Icons.notifications_outlined),
