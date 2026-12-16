@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:final_project/data/catalog.dart';
 import 'package:final_project/models/product.dart';
+import 'package:final_project/services/cloud_orders.dart';
 import 'package:final_project/services/courier_link.dart';
 
 void main() {
@@ -46,5 +47,20 @@ void main() {
       ),
     );
     expect((json['i'] as List).length, lessThanOrEqualTo(6));
+  });
+
+  test('courier status from MoodDrop is read step by step', () {
+    expect(CourierStatus.fromData(null).step, 0);
+    expect(CourierStatus.fromData({'d': 'x'}).step, 0);
+    expect(CourierStatus.fromData({'status': 'accepted'}).step, 1);
+    expect(CourierStatus.fromData({'status': 'pickedUp'}).step, 2);
+    final done = CourierStatus.fromData({
+      'status': 'delivered',
+      'courierNumber': 5,
+      'isFree': true,
+    });
+    expect(done.step, 3);
+    expect(done.courierNumber, 5);
+    expect(done.isFree, isTrue);
   });
 }

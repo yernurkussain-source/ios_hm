@@ -17,11 +17,8 @@ Future<void> showCourierHandoff(
     isScrollControlled: true,
     showDragHandle: true,
     backgroundColor: context.palette.surface,
-    builder: (_) => _HandoffSheet(
-      items: items,
-      paidKzt: paidKzt,
-      customer: customer,
-    ),
+    builder: (_) =>
+        _HandoffSheet(items: items, paidKzt: paidKzt, customer: customer),
   );
 }
 
@@ -46,6 +43,9 @@ class _HandoffSheetState extends State<_HandoffSheet> {
 
   bool? live;
   String? sentAddress;
+  late final Stream<CourierStatus> status = CloudOrders.watch(
+    CourierLink.decode(link)['id'] as int,
+  );
 
   @override
   void initState() {
@@ -68,12 +68,12 @@ class _HandoffSheetState extends State<_HandoffSheet> {
   }
 
   Uri get link => CourierLink.build(
-        items: widget.items,
-        paidKzt: widget.paidKzt,
-        customer: widget.customer,
-        address: address.text.trim(),
-        now: createdAt,
-      );
+    items: widget.items,
+    paidKzt: widget.paidKzt,
+    customer: widget.customer,
+    address: address.text.trim(),
+    now: createdAt,
+  );
 
   Future<void> openMoodDrop() async {
     final messenger = ScaffoldMessenger.of(context);
@@ -117,6 +117,14 @@ class _HandoffSheetState extends State<_HandoffSheet> {
             ),
             const SizedBox(height: 12),
             _LiveStatus(live: CloudOrders.enabled ? live : false),
+            if (live == true) ...[
+              const SizedBox(height: 12),
+              StreamBuilder<CourierStatus>(
+                stream: status,
+                builder: (context, snap) =>
+                    _CourierTracker(status: snap.data ?? const CourierStatus()),
+              ),
+            ],
             const SizedBox(height: 12),
             TextField(
               controller: address,
@@ -164,6 +172,70 @@ class _HandoffSheetState extends State<_HandoffSheet> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _CourierTracker extends StatelessWidget {
+  final CourierStatus status;
+
+  const _CourierTracker({required this.status});
+
+  static const _icons = [
+    Icons.cloud_done_rounded,
+    Icons.assignment_turned_in_rounded,
+    Icons.delivery_dining_rounded,
+    Icons.check_circle_rounded,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final done = Colors.green.shade600;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            for (var i = 0; i < CourierStatus.labels.length; i++)
+              Expanded(
+                child: Column(
+                  children: [
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 300),
+                      child: Icon(
+                        _icons[i],
+                        key: ValueKey(i <= status.step),
+                        color: i <= status.step ? done : context.palette.muted,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      CourierStatus.labels[i],
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: i == status.step
+                            ? FontWeight.w800
+                            : FontWeight.w500,
+                        color: i <= status.step ? done : context.palette.muted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+        if (status.isFree) ...[
+          const SizedBox(height: 8),
+          Text(
+            '🎉 Your order #${status.courierNumber} is free!',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: done, fontWeight: FontWeight.w800),
+          ),
+        ],
+      ],
     );
   }
 }

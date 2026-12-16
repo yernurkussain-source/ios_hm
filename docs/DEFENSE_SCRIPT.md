@@ -49,9 +49,9 @@
 | 3 | MoodCart | **Cloud** табы → спиннер → тізім | "Real REST API — FakeStore. Loading, then success." | API 6 |
 | 4 | MoodCart | **Ұшақ режимі** → тартып жаңарту → қате беті | "No internet — it doesn't crash, it shows an error." | API 8 |
 | 5 | MoodCart | Ұшақ режимін өшіру → **Retry Connection** | "Back online, Retry — no restart." | API 8 |
-| 6 | MoodCart | Себет → **Pay** → **Awesome!** → «**Sent live**» | "I pay — the order goes to Firestore…" | — |
+| 6 | MoodCart | Себет → **Pay** → **Awesome!** → «**Sent live**». Парақты **жаппаңыз**, трекер көрініп тұрсын | "I pay — the order goes to Firestore…" | — |
 | 7 | **Телефон** | 🔔 **New order from MoodCart** → телефонды көрсету → **OPEN** | "…and the courier already has it. About one second." | ⭐ |
-| 8 | Телефон | **Accept order** → **Active** белгішесі +1 → **Free** табы | "Accept — the Active badge changes on another screen. Every order ending with 5 is free." | State 8 |
+| 8 | Телефон → эмулятор | **Accept order** → эмулятордағы MoodCart трекері «**Accepted**» болады → телефонда **Picked up** → трекер «**Picked up**» | "It works both ways: the courier accepts — the customer sees it live in MoodCart." | State 8 |
 | 9 | Екеуі де | Profile → **Dark mode** қосу (MoodCart) | "I switch to dark mode." | Storage 5 |
 | 10 | Екеуі де | **Екеуін толық жабу** (Recent apps → свайп) → қайта ашу | "Kill & restart: no login, dark theme, cart, coins, accepted orders — all restored." | Storage 6 + 4 |
 
@@ -100,7 +100,7 @@
 
 ### Екі жоба туралы қосымша сұрақтар
 - **How do the apps talk?**
-  > "Firestore. MoodCart writes to `orders` (`lib/services/cloud_orders.dart`), MoodDrop listens with `snapshots()` (`lib/services/cloud_orders_listener.dart`)."
+  > "Firestore, both ways. MoodCart writes the order to `orders` (`lib/services/cloud_orders.dart`), MoodDrop listens with `snapshots()` (`lib/services/cloud_orders_listener.dart`). When the courier accepts or picks up, MoodDrop updates the `status` field of the same document, and MoodCart's tracker listens to it with `doc().snapshots()`."
 - **What if Firebase is down?**
   > "`Firebase.initializeApp` is wrapped in `try/catch` + timeout in `main.dart`, so the app never crashes. The QR code still works."
 
