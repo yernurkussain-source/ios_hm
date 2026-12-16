@@ -94,6 +94,7 @@ class _HandoffSheetState extends State<_HandoffSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final offline = !CloudOrders.enabled || live == false;
     return SafeArea(
       child: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(
@@ -112,11 +113,13 @@ class _HandoffSheetState extends State<_HandoffSheet> {
             ),
             const SizedBox(height: 4),
             Text(
-              'Scan with MoodDrop Courier to deliver this order.',
+              offline
+                  ? 'Scan with MoodDrop Courier to deliver this order.'
+                  : 'Your order goes to MoodDrop couriers live.',
               style: TextStyle(color: context.palette.muted),
             ),
             const SizedBox(height: 12),
-            _LiveStatus(live: CloudOrders.enabled ? live : false),
+            _LiveStatus(live: offline ? false : live),
             if (live == true) ...[
               const SizedBox(height: 12),
               StreamBuilder<CourierStatus>(
@@ -135,32 +138,34 @@ class _HandoffSheetState extends State<_HandoffSheet> {
                 prefixIcon: Icon(Icons.location_on_outlined),
               ),
             ),
-            const SizedBox(height: 16),
-            Center(
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final size = constraints.maxWidth.clamp(160.0, 260.0);
-                  return Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: QrImageView(
-                      data: link.toString(),
-                      size: size,
-                      backgroundColor: Colors.white,
-                    ),
-                  );
-                },
+            if (offline) ...[
+              const SizedBox(height: 16),
+              Center(
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final size = constraints.maxWidth.clamp(160.0, 260.0);
+                    return Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: QrImageView(
+                        data: link.toString(),
+                        size: size,
+                        backgroundColor: Colors.white,
+                      ),
+                    );
+                  },
+                ),
               ),
-            ),
-            const SizedBox(height: 16),
-            FilledButton.icon(
-              onPressed: openMoodDrop,
-              icon: const Icon(Icons.delivery_dining),
-              label: const Text('Open MoodDrop'),
-            ),
+              const SizedBox(height: 16),
+              FilledButton.icon(
+                onPressed: openMoodDrop,
+                icon: const Icon(Icons.delivery_dining),
+                label: const Text('Open MoodDrop'),
+              ),
+            ],
             const SizedBox(height: 8),
             OutlinedButton(
               onPressed: () {
