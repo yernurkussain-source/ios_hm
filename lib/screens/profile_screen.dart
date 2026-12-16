@@ -114,9 +114,7 @@ class ProfileScreen extends StatelessWidget {
               ListTile(
                 leading: const Icon(Icons.lock_outline),
                 title: const Text('Notes & Settings Vault'),
-                subtitle: const Text(
-                  'Notes and settings, saved on this device',
-                ),
+                subtitle: const Text('Saved on this device'),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => Navigator.push(
                   context,
