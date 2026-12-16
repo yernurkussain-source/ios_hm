@@ -114,7 +114,9 @@ class ProfileScreen extends StatelessWidget {
               ListTile(
                 leading: const Icon(Icons.lock_outline),
                 title: const Text('Notes & Settings Vault'),
-                subtitle: const Text('Lab 11 · saved on this device'),
+                subtitle: const Text(
+                  'Notes and settings, saved on this device',
+                ),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => Navigator.push(
                   context,
@@ -125,7 +127,7 @@ class ProfileScreen extends StatelessWidget {
               ListTile(
                 leading: const Icon(Icons.photo_camera_outlined),
                 title: const Text('Photo Diary'),
-                subtitle: const Text('Lab 13 · camera + GPS'),
+                subtitle: const Text('Photos with GPS location'),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => Navigator.push(
                   context,

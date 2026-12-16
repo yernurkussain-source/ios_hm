@@ -26,14 +26,14 @@ class CartScreen extends StatelessWidget {
     final auth = context.read<AuthCubit>().state;
     final customer = auth is AuthSuccess ? auth.username : 'MoodCart customer';
 
-    final bonus = shop.level.bonus;
+    final level = shop.level;
     final result = shop.checkout();
     if (result.earned == 0) {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text('Demo checkout completed!')));
     } else {
-      await _showReward(context, result, bonus);
+      await _showReward(context, result, level.bonus, level.name);
     }
     if (items.isEmpty || !context.mounted) return;
     await showCourierHandoff(
@@ -48,16 +48,19 @@ class CartScreen extends StatelessWidget {
     BuildContext context,
     CheckoutResult result,
     String bonus,
+    String levelName,
   ) {
     return showCoinReward(
       context,
       amount: result.earned,
       title: result.leveledUp
-          ? 'Level up! You are ${shop.level.name} now 🎉'
+          ? 'Level up! You are ${shop.level.name} now'
           : 'Order placed!',
       subtitle: result.spent > 0
           ? 'You saved ${money((result.spent * ShopState.coinValue).toDouble())} with coins'
-          : 'Cashback $bonus for your ${shop.level.name} level',
+          : result.leveledUp
+          ? 'From now on: ${shop.level.bonus} cashback'
+          : 'Cashback $bonus for your $levelName level',
     );
   }
 

@@ -10,14 +10,6 @@ import '../theme/app_theme.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/product_image.dart';
 
-const _categoryIcons = {
-  'Electronics': Icons.headphones_rounded,
-  'Gadgets': Icons.watch_rounded,
-  'Fashion': Icons.checkroom_rounded,
-  'Photography': Icons.photo_camera_rounded,
-  'Home': Icons.lightbulb_rounded,
-};
-
 class CatalogScreen extends StatefulWidget {
   final bool grid;
   final ValueChanged<Product> onOpenProduct;
@@ -173,12 +165,11 @@ class _ListRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       onTap: onTap,
-      leading: CircleAvatar(
-        backgroundColor: context.palette.neutralSoft,
-        child: Icon(
-          _categoryIcons[product.category] ?? Icons.shopping_bag_rounded,
-          color: context.palette.ink,
-        ),
+      leading: ProductImage(
+        url: product.imageUrl,
+        width: 52,
+        height: 52,
+        radius: 12,
       ),
       title: Text(
         product.title,

@@ -56,7 +56,7 @@ class _VaultScreenState extends State<VaultScreen> {
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
           Text(
-            'Hello, ${settings.displayName} 👋',
+            'Hello, ${settings.displayName}',
             style: const TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w800,

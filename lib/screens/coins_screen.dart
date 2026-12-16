@@ -21,7 +21,7 @@ class CoinsScreen extends StatelessWidget {
       context,
       amount: reward,
       title: day == 7 ? 'Jackpot! Day 7 bonus' : 'Day $day check-in',
-      subtitle: '${shop.activeStreak}-day streak 🔥 Come back tomorrow.',
+      subtitle: '${shop.activeStreak}-day streak. Come back tomorrow.',
     );
   }
 

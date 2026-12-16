@@ -257,7 +257,7 @@ class _PhotoDiaryScreenState extends State<PhotoDiaryScreen> {
     final pos = position;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Photo Journal')),
+      appBar: AppBar(title: const Text('Photo Diary')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
@@ -329,32 +329,24 @@ class _PhotoDiaryScreenState extends State<PhotoDiaryScreen> {
                   : Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        _InfoRow('Latitude', pos?.latitude.toStringAsFixed(6)),
                         _InfoRow(
-                          Icons.place_outlined,
-                          'Latitude',
-                          pos?.latitude.toStringAsFixed(6),
-                        ),
-                        _InfoRow(
-                          Icons.place_outlined,
                           'Longitude',
                           pos?.longitude.toStringAsFixed(6),
                         ),
                         _InfoRow(
-                          Icons.gps_fixed,
                           'Accuracy',
                           pos == null
                               ? null
                               : '± ${pos.accuracy.toStringAsFixed(1)} m',
                         ),
                         _InfoRow(
-                          Icons.terrain_outlined,
                           'Altitude',
                           pos == null
                               ? null
                               : '${pos.altitude.toStringAsFixed(1)} m',
                         ),
                         _InfoRow(
-                          Icons.schedule,
                           'Timestamp',
                           takenAt == null
                               ? null
@@ -464,11 +456,10 @@ class _PhotoDiaryScreenState extends State<PhotoDiaryScreen> {
 }
 
 class _InfoRow extends StatelessWidget {
-  final IconData icon;
   final String label;
   final String? value;
 
-  const _InfoRow(this.icon, this.label, this.value);
+  const _InfoRow(this.label, this.value);
 
   @override
   Widget build(BuildContext context) {
@@ -476,8 +467,6 @@ class _InfoRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
         children: [
-          Icon(icon, size: 18, color: accent),
-          const SizedBox(width: 8),
           SizedBox(
             width: 90,
             child: Text(label, style: TextStyle(color: context.palette.muted)),

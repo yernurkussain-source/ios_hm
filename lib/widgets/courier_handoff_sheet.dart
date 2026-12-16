@@ -195,7 +195,7 @@ class _CourierTracker extends StatelessWidget {
         if (status.isFree) ...[
           const SizedBox(height: 8),
           Text(
-            '🎉 Your order #${status.courierNumber} is free!',
+            'Your order #${status.courierNumber} is free',
             textAlign: TextAlign.center,
             style: TextStyle(color: done, fontWeight: FontWeight.w800),
           ),

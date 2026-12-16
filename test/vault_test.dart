@@ -97,12 +97,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Notes & Settings Vault'));
     await tester.pumpAndSettle();
-    expect(find.text('Hello, Guest User 👋'), findsOneWidget);
+    expect(find.text('Hello, Guest User'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField).first, 'Azamat');
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
-    expect(find.text('Hello, Azamat 👋'), findsOneWidget);
+    expect(find.text('Hello, Azamat'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField).last, 'Prepare defense');
     await tester.tap(find.byTooltip('Add note'));
