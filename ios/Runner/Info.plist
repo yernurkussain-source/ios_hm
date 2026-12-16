@@ -87,9 +87,5 @@
 		</array>
 		<key>UIStatusBarHidden</key>
 		<false/>
-		<key>LSApplicationQueriesSchemes</key>
-	<array>
-		<string>narxoz</string>
-	</array>
 </dict>
 </plist>

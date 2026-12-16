@@ -25,7 +25,7 @@ and a geotagged photo diary — in light or dark mode.
 
 | Send to courier (live) |
 |---|
-| <img src="docs/screenshots/courier_live.jpg" width="200" alt="Send to courier sheet: Sent live, with a QR code"> |
+| <img src="docs/screenshots/courier_live.jpg" width="200" alt="Send to courier sheet: Sent live"> |
 
 ## ✨ Features
 
@@ -41,7 +41,7 @@ and a geotagged photo diary — in light or dark mode.
 | **Notes Vault** | Notes, username and dark mode saved with `SharedPreferences` + JSON |
 | **Photo Diary** | Camera / gallery (`image_picker`), GPS (`geolocator`), runtime permissions, offline feed |
 | **Deep links** | `narxoz://store/product/{id}` opens the product (local or fetched from the API) |
-| **Courier handoff** | After checkout the order goes live to the courier app **MoodDrop** through **Firebase Firestore**; offline fallback: QR code + “Open MoodDrop” (`narxoz://delivery/import?d=…`) |
+| **Courier handoff** | After checkout the order goes live to the courier app **MoodDrop** through **Firebase Firestore**, and the courier's status (Accepted → Picked up → Delivered) comes back live; offline the order is queued and sent automatically |
 | **Branding** | Custom app icon and native splash (light + dark) |
 
 ## 🏗️ Architecture
@@ -106,16 +106,18 @@ Emulator ⋯ → *Location* → `43.238949, 76.889709` (Almaty) → **Set locati
 ## 🛵 MoodCart ↔ MoodDrop
 
 MoodCart is the shop (iOS), **MoodDrop Courier** is the delivery app (Android).
-They share one **Firebase Firestore** database, with a QR code as the offline fallback:
+They share one **Firebase Firestore** database, both ways:
 
 1. Checkout in MoodCart → the order is written to the `orders` collection
    (`services/cloud_orders.dart`). MoodDrop listens with `snapshots()` and shows
    "🔔 New order from MoodCart" about a second later.
-2. No internet? The **Send to courier** sheet shows a QR code:
-   MoodDrop → *New orders* → scan icon → the order appears with a **MoodCart** label.
-3. Same phone? **Open MoodDrop** opens `narxoz://delivery/import?d=…` directly.
+2. The courier accepts / picks up / delivers → MoodDrop updates `status` on the same
+   document, and the **Send to courier** sheet in MoodCart shows it live:
+   Sent → Accepted → Picked up → Delivered (and "🎉 Your order #5 is free!").
+3. No internet? Firestore keeps the write in a local queue
+   (`hasPendingWrites`) and sends it automatically when the phone is online.
 
-Both ways carry the same base64url JSON (`services/courier_link.dart`).
+The order travels as one base64url JSON value `d` (`services/courier_link.dart`).
 Prices are sent in USD (₸ ÷ 500). Firebase start is wrapped in `try/catch` +
 timeout, so the app never crashes without it.
 

@@ -39,16 +39,16 @@ class CourierLink {
   }
 
   static List<Object> _row(Product p, int quantity) => [
-        p.title.length > _maxTitle ? p.title.substring(0, _maxTitle) : p.title,
-        _usd(p.price),
-        quantity,
-        if (p.imageUrl.startsWith('http')) p.imageUrl,
-      ];
+    p.title.length > _maxTitle ? p.title.substring(0, _maxTitle) : p.title,
+    _usd(p.price),
+    quantity,
+    if (p.imageUrl.startsWith('http')) p.imageUrl,
+  ];
 
   static double _usd(double kzt) =>
       double.parse((kzt / Product.kztPerUsd).toStringAsFixed(2));
 
-  static Map<String, dynamic> decode(Uri link) => jsonDecode(
-        utf8.decode(base64Url.decode(link.queryParameters['d']!)),
-      ) as Map<String, dynamic>;
+  static Map<String, dynamic> decode(Uri link) =>
+      jsonDecode(utf8.decode(base64Url.decode(link.queryParameters['d']!)))
+          as Map<String, dynamic>;
 }

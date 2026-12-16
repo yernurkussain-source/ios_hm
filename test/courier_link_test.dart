@@ -62,5 +62,7 @@ void main() {
     expect(done.step, 3);
     expect(done.courierNumber, 5);
     expect(done.isFree, isTrue);
+    expect(done.pending, isFalse);
+    expect(CourierStatus.fromData({'d': 'x'}, pending: true).pending, isTrue);
   });
 }

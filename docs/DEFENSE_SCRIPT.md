@@ -31,7 +31,7 @@
 > Good morning! I'm Kussain Yernur. I built **two apps that work together**: **MoodCart**, a shop for the iOS course, and **MoodDrop**, a courier app for the Android course.
 
 **Слайд 2 — Two apps, one system**
-> They share one **Firebase Firestore** database. MoodCart writes the order, MoodDrop listens with a real-time stream. Without internet, a **QR code** carries the same order. Both are Flutter, so I'm showing them on Android today.
+> They share one **Firebase Firestore** database. MoodCart writes the order, MoodDrop listens with a real-time stream, and the courier's status comes back to MoodCart. Without internet, the order waits on the phone and is sent automatically when the connection is back. Both are Flutter, so I'm showing them on Android today.
 
 **Слайд 3 — Pay in MoodCart, it rings in MoodDrop**
 > This is the key moment. Let me show it live.
@@ -75,12 +75,12 @@
 
 ### Q1 — `emit` / `notifyListeners` қайда шақырылады? Equatable не үшін керек?
 - **MoodCart:** `lib/blocs/cart_bloc.dart:13` → `emit(...)`, `lib/blocs/cart_state.dart:3` → `extends Equatable`, `:15` → `props`
-- **MoodDrop:** `lib/blocs/delivery_bloc.dart:71` → `emit(next)`, `lib/blocs/delivery_state.dart:7`, Provider: `lib/providers/orders_feed_provider.dart:47` → `notifyListeners()`
+- **MoodDrop:** `lib/blocs/delivery_bloc.dart:76` → `emit(next)`, `lib/blocs/delivery_state.dart:7`, Provider: `lib/providers/orders_feed_provider.dart:50` → `notifyListeners()`
 > "`emit` gives the UI a new **immutable** state. With **Equatable** states are compared by value: if the new state equals the old one, BlocBuilder doesn't rebuild. Immutability means nobody changes the state behind the bloc's back."
 
 ### Q2 — `onPressed` ішінде неге `read`, `watch` емес?
 - **MoodCart:** `lib/screens/catalog_screen.dart:311` → `onPressed: () => context.read<CartBloc>().add(...)`
-- **MoodDrop:** `lib/screens/delivery_proof_screen.dart:81` → `context.read<DeliveryBloc>()`, салыстыру үшін `lib/screens/orders_screen.dart:103` → `build` ішінде `context.watch<DeliveryBloc>()`
+- **MoodDrop:** `lib/screens/delivery_proof_screen.dart:86` → `context.read<DeliveryBloc>()`, салыстыру үшін `lib/screens/orders_screen.dart:92` → `build` ішінде `context.watch<DeliveryBloc>()`
 > "In `onPressed` I only send one event, I don't need to listen. `read` reads once. `watch` subscribes the widget to changes, so it belongs in `build` — in a callback it would throw an error."
 
 ### Q3 — `(json['price'] as num).toDouble()` құлауды қалай болдырмайды?
@@ -90,7 +90,7 @@
 
 ### Q4 — API сервистегі `try/catch`: Wi-Fi өшсе экранда не болады, Retry қалай қалпына келтіреді?
 - **MoodCart:** `lib/services/product_api.dart:40` → `try`, `:56` → `on TimeoutException`, `:58` → `on http.ClientException` → `lib/screens/cloud_screen.dart:66` → `onRetry: load`, `:196` → «Retry Connection»
-- **MoodDrop:** `lib/services/api_service.dart:56` → `try`, `:66` → `SocketException`, `:68` → `TimeoutException` → `lib/screens/orders_screen.dart:100` → `onRetry`
+- **MoodDrop:** `lib/services/api_service.dart:56` → `try`, `:67` → `SocketException`, `:69` → `TimeoutException` → `lib/screens/orders_screen.dart:89` → `onRetry`
 > "Without Wi-Fi the request throws. I catch it and turn it into a friendly message, so the screen shows an error view with a **Retry** button instead of crashing. Retry calls the same load function again: state goes back to Loading, and when the network is back — Success."
 
 ### Q5 — `main.dart`: тема мен кэш `runApp`-тан бұрын дискіден қалай жүктеледі?
@@ -102,7 +102,9 @@
 - **How do the apps talk?**
   > "Firestore, both ways. MoodCart writes the order to `orders` (`lib/services/cloud_orders.dart`), MoodDrop listens with `snapshots()` (`lib/services/cloud_orders_listener.dart`). When the courier accepts or picks up, MoodDrop updates the `status` field of the same document, and MoodCart's tracker listens to it with `doc().snapshots()`."
 - **What if Firebase is down?**
-  > "`Firebase.initializeApp` is wrapped in `try/catch` + timeout in `main.dart`, so the app never crashes. The QR code still works."
+  > "`Firebase.initializeApp` is wrapped in `try/catch` + timeout in `main.dart`, so the app never crashes."
+- **What if the customer has no internet at checkout?**
+  > "Firestore keeps the write in a local queue. The sheet shows 'No internet — the order is saved and will be sent automatically' (`hasPendingWrites`), and the order reaches the courier as soon as the phone is online again."
 
 ---
 
@@ -111,8 +113,8 @@
 | Жағдай | Не істеймін |
 |---|---|
 | Телефон жоқ | Екеуі де эмуляторда: 6-қадамнан кейін MoodDrop-ты ашасыз, тапсырыс тізімнің басында «MoodCart» белгісімен тұрады |
-| Интернет жоқ | «Offline — scan the QR code» → MoodDrop-та сканер немесе **Open MoodDrop** батырмасы. Cloud қате беті 4-қадамның өзі болады |
-| Тапсырыс келмеді | MoodDrop-та тізімді төмен тартып жаңартыңыз, болмаса **Open MoodDrop** басыңыз |
+| Интернет жоқ | MoodCart-та «No internet — the order is saved…» шығады. Интернет қосылғанда тапсырыс өзі кетеді. Cloud қате беті 4-қадамның өзі болады |
+| Тапсырыс келмеді | Екі телефонда да интернетті тексеріңіз, MoodDrop-ты жауып, қайта ашыңыз |
 | Эмулятор қатып қалды | Презентацияның 3-слайдындағы нақты скриншоттарды көрсетіңіз. Резервтегі слайдтар Thank you слайдынан кейін тұр |
 | Жауабын білмейтін сұрақ | *"Let me open the file"* деп, жоғарыдағы кесте бойынша файлды ашыңыз |
 
