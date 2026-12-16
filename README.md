@@ -13,6 +13,20 @@ and a geotagged photo diary — in light or dark mode.
 
 ---
 
+## 📱 Screenshots
+
+| Login | Discover | Catalog (grid) | Product |
+|---|---|---|---|
+| <img src="docs/screenshots/login.jpg" width="200" alt="Login screen"> | <img src="docs/screenshots/feed.jpg" width="200" alt="Discover screen with search, Top Pick banner and moods"> | <img src="docs/screenshots/grid.jpg" width="200" alt="Catalog in a two-column grid"> | <img src="docs/screenshots/detail.jpg" width="200" alt="Product page with a photo carousel"> |
+
+| Cart | Mood Coins | Cloud Store (REST API) | Dark mode |
+|---|---|---|---|
+| <img src="docs/screenshots/cart.jpg" width="200" alt="Cart with coins switch and total"> | <img src="docs/screenshots/coins.jpg" width="200" alt="Mood Coins wallet with level, check-in and missions"> | <img src="docs/screenshots/cloud.jpg" width="200" alt="Cloud Store loaded from FakeStore API"> | <img src="docs/screenshots/dark.jpg" width="200" alt="Discover screen in dark mode"> |
+
+| Send to courier (live) |
+|---|
+| <img src="docs/screenshots/courier_live.jpg" width="200" alt="Send to courier sheet: Sent live, with a QR code"> |
+
 ## ✨ Features
 
 | Area | What it does |
