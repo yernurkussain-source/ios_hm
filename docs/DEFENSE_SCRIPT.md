@@ -1,186 +1,128 @@
-# MoodCart + MoodDrop — қорғауға толық сценарий
+# MoodCart + MoodDrop — қорғау сценарийі (Final Exam, Variant 0)
 
-> Слайдтар ағылшынша болғандықтан, айтатын сөздер де ағылшынша берілген.
-> *Курсивпен* жазылғаны — сізге арналған нұсқау (оны дауыстап айтпайсыз).
-> Барлығы шамамен **9–10 минут**: слайдтар ~6 мин + live демо ~4 мин.
-> Презентация: Present режимі. Спикер жазбалары тек сізге көрінеді.
+> Емтихан тәртібі: **5–7 минут** = 3–4 мин live демо + 2–3 мин кодпен сұрақ-жауап.
+> Презентация талап етілмейді, сондықтан слайдтар тек **~40 секундтық кіріспеге** керек.
+> Айтатын сөздер ағылшынша. *Курсивпен* жазылғаны — сізге арналған нұсқау.
+> Екі жобаны бірге қорғайсыз. Ұстаздан алдын ала сұраңыз: «Екі жобаға шамамен 8–10 минут бола ма?»
 
 ---
 
-## 0. Қорғауға дейін (15 минут бұрын)
+## 0. Емтиханға дейін
 
-- [ ] **Интернет** ноутбукте де, телефонда да бар (Firebase-ке керек).
-- [ ] **Эмулятор** (ноутбук) → **MoodCart** ашық, кірілген, себет бос.
+### 1-кезең: репозиторий (бір күн бұрын)
+- [ ] **MoodCart** → `github.com/yernurkussain-source/ios_hm`: public, 10+ commit, README-де скриншоттар.
+- [ ] **MoodDrop** → **жеке public репозиторий**, 10+ commit, README-де скриншоттар.
+- [ ] Соңғы өзгерістердің бәрі push жасалған (Firebase, README скриншоттары).
+
+### 15 минут бұрын
+- [ ] **Интернет** ноутбукте де, телефонда да бар.
+- [ ] **Эмулятор** → **MoodCart** ашық, кірілген, себет бос.
 - [ ] **Телефон** → **MoodDrop** ашық, `student@narxoz.kz` / `123456` арқылы кірілген, **Orders** табында тұр.
-      *Телефон болмаса: екеуі де эмуляторда (B жоспары, 3-бөлім).*
-- [ ] Екі қосымшада да тізім жүктелгеніне көз жеткізіңіз. Эмулятордың интернеті баяу болса, бірінші рет **Retry** басу керек болуы мүмкін.
-- [ ] Эмулятор GPS: ⋯ → Location → `43.238949, 76.889709` → **Set location**.
-- [ ] VS Code-та ашық тұратын файлдар:
-  - MoodCart: `lib/main.dart`, `lib/blocs/cart_bloc.dart`, `lib/models/product.dart`, `lib/services/cloud_orders.dart`
-  - MoodDrop: `lib/models/free_order_rule.dart`, `lib/blocs/delivery_bloc.dart`, `lib/services/cloud_orders_listener.dart`
-- [ ] Ұшақ режимі **өшірулі** (демода өзіңіз қосасыз).
+      *Телефон болмаса: екеуі де эмуляторда (3-бөлім).*
+- [ ] Екі қосымшада тізім жүктелген. Эмулятордың интернеті баяу болса, **Retry** басыңыз.
+- [ ] **VS Code**-та екі жоба екі терезеде ашық, `lib/` папкасы жайылып тұр.
+- [ ] Презентация **Present** режимінде, 1-слайдта тұр.
 
 ---
 
-## 1. Слайдтар бойынша сөз (~6 минут)
+## 1. Кіріспе: 3 слайд (~40 сек)
 
-### 1 — Cover (15 сек)
-> Good morning! I'm Kussain Yernur. I built **two apps that work together**: **MoodCart**, a shopping app for the iOS course, and **MoodDrop**, a courier app for the Android course. When a customer pays in MoodCart, the order appears in MoodDrop in about a second.
+**Слайд 1 — Cover**
+> Good morning! I'm Kussain Yernur. I built **two apps that work together**: **MoodCart**, a shop for the iOS course, and **MoodDrop**, a courier app for the Android course.
 
-### 2 — Two apps, one system (25 сек)
-> You asked for two different apps that complement each other. MoodCart is the **shop**, MoodDrop is the **delivery app** for its orders. They share one **Firebase Firestore** database: MoodCart writes the order, MoodDrop listens and gets it instantly. Without internet, the same order can be passed with a **QR code**.
+**Слайд 2 — Two apps, one system**
+> They share one **Firebase Firestore** database. MoodCart writes the order, MoodDrop listens with a real-time stream. Without internet, a **QR code** carries the same order. Both are Flutter, so I'm showing them on Android today.
 
-### 3 — MoodCart · the shop (20 сек)
-> MoodCart groups products by mood — Study, Gym, Travel and Cozy. It has Mood Coins, a reward system, and it's offline-first: close the app and nothing is lost.
+**Слайд 3 — Pay in MoodCart, it rings in MoodDrop**
+> This is the key moment. Let me show it live.
 
-### 4 — MoodCart · screens (15 сек)
-> The main screens: Discover with search and a Hero animation, the catalog as a list or a grid, the product page with a photo carousel, and the cart, which runs on BLoC.
-
-### 5 — Mood Coins (20 сек)
-> Mood Coins is my own idea for the shop. Every order gives cashback that grows with your level, there's a 7-day check-in, missions, and you can pay up to 30% with coins.
-
-### 6 — MoodDrop · every 5th order is free (25 сек)
-> MoodDrop's own feature: every order whose number ends with **5** — the 5th, 15th, 25th — is **free** for the customer. Here the courier opens an order from MoodCart and sees: accept it and it becomes order #5, free. The rule is one small class, `n % 10 == 5`, covered by unit tests.
-
-### 7 — MoodDrop · screens (25 сек)
-> **Orders**: new orders from the API and from MoodCart, with search and pull-to-refresh. **Free**: the stamp card. **Map**: all orders around Almaty — grey are new, orange are mine, green are mine and free. **Active**: my deliveries and the cash to collect — order five is zero dollars.
-
-### 8 — One order, step by step (25 сек)
-> Each courier action is an event in **DeliveryBloc**: AcceptOrder, PickUpOrder, CompleteDelivery. When I press Accept, the **Active badge** updates at once, the order leaves the New list and turns orange on the map — that's multi-screen sync. Navigation is **GoRouter** with five tabs, a login redirect and deep links.
-
-### 9 — Pay in MoodCart — it rings in MoodDrop (15 сек)
-> This is what I'll show live. Left: MoodCart after payment says "Sent live". Right: MoodDrop a second later — "New order from MoodCart" with an Open button. These are real screenshots.
-
-### 10 — One collection, one stream (25 сек)
-> How it works: after payment MoodCart writes the order to the Firestore `orders` collection. MoodDrop subscribes with **`snapshots()`** — a real-time stream, no polling. If Firebase or the internet is missing, nothing crashes: the apps start normally and the QR code works. The order id is the document id, so there are **no duplicates**.
-
-### 11 — Architecture (20 сек)
-> Both projects have the same layers: models, providers and blocs, services, screens and widgets. MoodCart has 44 Dart files, MoodDrop 48. `flutter analyze` shows **zero issues** in both.
-
-### 12 — State management (25 сек)
-> In MoodCart the button sends an **AddProductEvent** to **CartBloc**, which updates CartProvider, and every **BlocBuilder** rebuilds — the badge, the catalog and the cart. The rule: `watch` or `select` inside `build`, `read` in callbacks.
-
-### 13 — REST API (25 сек)
-> MoodCart loads fakestoreapi.com, MoodDrop loads dummyjson carts and users **in parallel** with `Future.wait`. Three states: loading, success, error with Retry. I read the price `as num`, because the API sends `109` or `109.95` — `as double` would crash on a whole number.
-
-### 14 — Offline (20 сек)
-> Both apps save to SharedPreferences as JSON. In `main`, I load it **before `runApp`**, so dark mode is correct from the first frame. MoodDrop also saves accepted orders, their status, photos and the order counter.
-
-### 15 — Security (20 сек)
-> Passwords are never stored — only a salt and a **PBKDF2** hash in SQLite, with parameterised queries. The session is in **flutter_secure_storage** — Keychain and KeyStore. Camera and GPS ask for permission; if it's denied forever, we open Settings.
-
-### 16 — Quality (15 сек)
-> **94 tests** — 69 in MoodCart, 25 in MoodDrop. In each app a test opens every screen at three sizes and fails on any overflow. Zero analyzer warnings, 27 screens.
-
-### 17 — Bonus (15 сек)
-> All four bonuses in **both** apps: secure storage, deep links — `narxoz://store` and `narxoz://delivery` — debounced search, and a custom icon and splash.
-
-### 18 — Live demo (5 сек)
-> Now let me show it live.
-
-*→ Эмуляторға және телефонға ауысыңыз. 2-бөлімді орындаңыз.*
-
-### 19 — Thank you (10 сек)
-*(демодан кейін)*
-> Thank you! Both projects are on GitHub with a README. I'm happy to answer questions about either app.
+*→ Эмуляторға ауысыңыз. (Слайд 4 — демо жоспары. Оны экранда қалдырсаңыз да болады.)*
 
 ---
 
-## 2. Live демо (~4 минут): не істеймін → не айтамын
+## 2. Live демо (~3 мин 20 сек)
 
-| # | Қайда | Не істеймін | Не айтамын |
-|---|---|---|---|
-| 1 | MoodCart | Catalog → 2 тауарға **Add** → AppBar белгішесіне нұсқаңыз | "The badge updates at once — one CartBloc for all screens." |
-| 2 | MoodCart | **Cloud** табы → ұшақ режимін қосу → тартып жаңарту → қате беті | "No internet — the app doesn't crash, it shows an error." |
-| 3 | MoodCart | Ұшақ режимін өшіру → **Retry** | "Back online, Retry — no restart." |
-| 4 | MoodCart | Себет → **Pay** → coin терезесі → **Awesome!** | "I pay…" |
-| 5 | MoodCart | «Send to courier» → **«Sent live»** жазуын көрсету | "…the order is written to Firestore." |
-| 6 | **Телефон** | 🔔 **New order from MoodCart** → телефонды комиссияға көрсету → **OPEN** | "And the courier's phone already has it — about one second." |
-| 7 | Телефон | **Accept order** → төменде **Active** белгішесі +1 | "Accept — the Active badge changes immediately." |
-| 8 | Телефон | **Picked up** → **Confirm delivery** → фото + GPS | "Proof of delivery: a photo and GPS coordinates." |
-| 9 | Телефон | **Free** табы → штамп карта | "Every order ending with 5 is free — here's the stamp card." |
-| 10 | Екеуі де | Екі қосымшаны **толық жабу** → қайта ашу | "I close both apps completely… and everything is still here: cart, coins, theme, accepted orders. No login needed." |
-| 11 | — | Слайдқа қайту | "That's the demo." |
+| # | Қайда | Не істеймін | Не айтамын | Рубрика |
+|---|---|---|---|---|
+| 1 | MoodCart | Catalog → list ⇄ grid → төмен тартып жаңарту | "Catalog: list or grid, pull to refresh." | UI 6 + 6 |
+| 2 | MoodCart | 2 тауарға **Add** → AppBar белгішесі → себетті ашу | "The badge updates at once — one CartBloc shared by all screens." | State 8 |
+| 3 | MoodCart | **Cloud** табы → спиннер → тізім | "Real REST API — FakeStore. Loading, then success." | API 6 |
+| 4 | MoodCart | **Ұшақ режимі** → тартып жаңарту → қате беті | "No internet — it doesn't crash, it shows an error." | API 8 |
+| 5 | MoodCart | Ұшақ режимін өшіру → **Retry Connection** | "Back online, Retry — no restart." | API 8 |
+| 6 | MoodCart | Себет → **Pay** → **Awesome!** → «**Sent live**» | "I pay — the order goes to Firestore…" | — |
+| 7 | **Телефон** | 🔔 **New order from MoodCart** → телефонды көрсету → **OPEN** | "…and the courier already has it. About one second." | ⭐ |
+| 8 | Телефон | **Accept order** → **Active** белгішесі +1 → **Free** табы | "Accept — the Active badge changes on another screen. Every order ending with 5 is free." | State 8 |
+| 9 | Екеуі де | Profile → **Dark mode** қосу (MoodCart) | "I switch to dark mode." | Storage 5 |
+| 10 | Екеуі де | **Екеуін толық жабу** (Recent apps → свайп) → қайта ашу | "Kill & restart: no login, dark theme, cart, coins, accepted orders — all restored." | Storage 6 + 4 |
 
-**Уақыт жетпесе** 1-қадамды және 8-қадамдағы фотоны өткізіп жіберіңіз. **Міндетті қадамдар:** 2–3 (қате беті мен Retry), 5–6 (real-time) және 10 (жабу мен қайта ашу).
+**Уақыт жетпесе** 1-қадамды және 8-қадамдағы Free табын өткізіп жіберіңіз.
+**Міндетті қадамдар:** 3–5 (3 күй), 7 (real-time) және 10 (Kill & Restart).
 
 ---
 
-## 3. Бірдеңе бұзылса
+## 3. Кодты көрсету: `lib/` (~30 сек, 3-кезең)
 
-| Жағдай | Не істеймін / не айтамын |
+*VS Code → MoodCart терезесі → `lib/` папкасын жаю:*
+> The project is modular: **models** for data, **providers** and **blocs** for state, **services** for the API, SQLite, secure storage and Firestore, **screens** and **widgets** for the UI. No single-file code. MoodDrop has the same structure, plus **core** for the router and theme.
+
+*Alt+Tab → MoodDrop терезесін 2 секунд көрсетіңіз. Содан кейін сұрақтарды күтесіз.*
+
+---
+
+## 4. Сұрақтар Q1–Q5: файлды ашыңыз, жолды көрсетіңіз
+
+> Сұрақты естіген соң **Ctrl+P** басып, файлдың атын жазыңыз, содан кейін **Ctrl+G** басып, жол нөміріне өтіңіз.
+
+### Q1 — `emit` / `notifyListeners` қайда шақырылады? Equatable не үшін керек?
+- **MoodCart:** `lib/blocs/cart_bloc.dart:15` → `emit(...)`, `lib/blocs/cart_state.dart:3` → `extends Equatable`, `:16` → `props`
+- **MoodDrop:** `lib/blocs/delivery_bloc.dart:77` → `emit(next)`, `lib/blocs/delivery_state.dart:7`, Provider: `lib/providers/orders_feed_provider.dart:56` → `notifyListeners()`
+> "`emit` gives the UI a new **immutable** state. With **Equatable** states are compared by value: if the new state equals the old one, BlocBuilder doesn't rebuild. Immutability means nobody changes the state behind the bloc's back."
+
+### Q2 — `onPressed` ішінде неге `read`, `watch` емес?
+- **MoodCart:** `lib/screens/catalog_screen.dart:313` → `onPressed: () => context.read<CartBloc>().add(...)`
+- **MoodDrop:** `lib/screens/delivery_proof_screen.dart:83` → `context.read<DeliveryBloc>()`, салыстыру үшін `lib/screens/orders_screen.dart:107` → `build` ішінде `context.watch<DeliveryBloc>()`
+> "In `onPressed` I only send one event, I don't need to listen. `read` reads once. `watch` subscribes the widget to changes, so it belongs in `build` — in a callback it would throw an error."
+
+### Q3 — `(json['price'] as num).toDouble()` құлауды қалай болдырмайды?
+- **MoodCart:** `lib/models/product.dart:43`
+- **MoodDrop:** `lib/models/product.dart:22`
+> "JSON has one number type. The server can send `109` — an int — or `109.95` — a double. `as double` throws on an int. `num` is the parent of both, so the cast always works, and `.toDouble()` gives a double."
+
+### Q4 — API сервистегі `try/catch`: Wi-Fi өшсе экранда не болады, Retry қалай қалпына келтіреді?
+- **MoodCart:** `lib/services/product_api.dart:44` → `try`, `:60` → `on TimeoutException`, `:62` → `on http.ClientException` → `lib/screens/cloud_screen.dart:66` → `onRetry: load`, `:196` → «Retry Connection»
+- **MoodDrop:** `lib/services/api_service.dart:62` → `try`, `:72` → `SocketException`, `:74` → `TimeoutException` → `lib/screens/orders_screen.dart:103` → `onRetry`
+> "Without Wi-Fi the request throws. I catch it and turn it into a friendly message, so the screen shows an error view with a **Retry** button instead of crashing. Retry calls the same load function again: state goes back to Loading, and when the network is back — Success."
+
+### Q5 — `main.dart`: тема мен кэш `runApp`-тан бұрын дискіден қалай жүктеледі?
+- **MoodCart:** `lib/main.dart:27` → `ensureInitialized()`, `:29` → `SharedPreferences.getInstance()`, `:51` → `runApp`. Себет: `lib/providers/cart_provider.dart:30–33` → `getString` → `jsonDecode`
+- **MoodDrop:** `lib/main.dart:25` → `ensureInitialized()`, `:29` → `StorageService.init()`, `:53` → `runApp`
+> "`ensureInitialized` lets me use plugins before the app starts. I `await` SharedPreferences, so the theme and cart are already in memory when `runApp` builds the first frame — no white flash, nothing lost after a force-kill. Every change is saved right away with `jsonEncode`."
+
+### Екі жоба туралы қосымша сұрақтар
+- **How do the apps talk?**
+  > "Firestore. MoodCart writes to `orders` (`lib/services/cloud_orders.dart`), MoodDrop listens with `snapshots()` (`lib/services/cloud_orders_listener.dart`)."
+- **What if Firebase is down?**
+  > "`Firebase.initializeApp` is wrapped in `try/catch` + timeout in `main.dart`, so the app never crashes. The QR code still works."
+
+---
+
+## 5. Бірдеңе бұзылса
+
+| Жағдай | Не істеймін |
 |---|---|
-| Телефон жоқ немесе істемейді | **B жоспары:** екеуі де эмуляторда. 5-қадамнан кейін MoodDrop-ты ашасыз, тапсырыс тізімнің басында «MoodCart» белгісімен тұрады. |
-| Интернет жоқ | «Offline — scan the QR code» жазуы шығады. MoodDrop-та сканер белгішесін басып, QR-ды сканерлейсіз (немесе бір құрылғыда **Open MoodDrop** басасыз). *"Without internet the QR code carries the same order."* |
-| Тапсырыс келмеді | MoodDrop-та тізімді төмен тартып жаңартыңыз. Болмаса, **Open MoodDrop** батырмасын басыңыз. |
-| Эмулятор қатып қалды | *"Let me show it on the slides"* деп, 9-слайдтағы нақты скриншоттарды көрсетіңіз. |
-| Жауабын білмейтін сұрақ | *"Good question — let me open the file."* деп, файлды ашыңыз (4-бөлімдегі кестеде қай файл екені жазылған). |
+| Телефон жоқ | Екеуі де эмуляторда: 6-қадамнан кейін MoodDrop-ты ашасыз, тапсырыс тізімнің басында «MoodCart» белгісімен тұрады |
+| Интернет жоқ | «Offline — scan the QR code» → MoodDrop-та сканер немесе **Open MoodDrop** батырмасы. Cloud қате беті 4-қадамның өзі болады |
+| Тапсырыс келмеді | MoodDrop-та тізімді төмен тартып жаңартыңыз, болмаса **Open MoodDrop** басыңыз |
+| Эмулятор қатып қалды | Презентацияның 3-слайдындағы нақты скриншоттарды көрсетіңіз. Резервтегі слайдтар Thank you слайдынан кейін тұр |
+| Жауабын білмейтін сұрақ | *"Let me open the file"* деп, жоғарыдағы кесте бойынша файлды ашыңыз |
 
 ---
 
-## 4. Мүмкін сұрақтар (ағылшынша жауап + файл)
+## 6. Айыптардан сақтану
 
-### Екі қосымша туралы
+- **−30 (cold start-та құлау):** Firebase пен secure storage `try/catch` ішінде тұр. Демодан бұрын екі қосымшаны **толық жауып, бір рет ашып** тексеріп алыңыз.
+- **−20 (бір файлдағы монолит):** `lib/` папкасы қабаттарға бөлінген, 3-бөлімде көрсетесіз.
+- **0 (кодты түсіндіре алмау):** Q1–Q5-ті **дауыстап, файлды ашып** кемінде бір рет жаттықтырыңыз.
 
-**Q: How do the two apps communicate?**
-> Through Firebase Firestore. MoodCart writes a document to the `orders` collection after payment; MoodDrop listens with `snapshots()`, a real-time stream. *(MoodCart `lib/services/cloud_orders.dart`, MoodDrop `lib/services/cloud_orders_listener.dart`)*
-
-**Q: What happens without internet?**
-> Firebase init is wrapped in try/catch with a timeout, so the app never crashes. The handoff sheet shows "Offline — scan the QR code", and the QR carries the same order as base64 JSON. *(`lib/main.dart`, `lib/services/courier_link.dart`)*
-
-**Q: Why no duplicates if the order is sent twice?**
-> The order id is the document id, and MoodDrop's `upsertOrder` replaces an existing order instead of adding it again. There's a test for it. *(MoodDrop `providers/orders_feed_provider.dart`, `test/moodcart_link_test.dart`)*
-
-**Q: Why are both apps on Android today?**
-> Both are Flutter, so the same code runs on iOS and Android. MoodCart is designed for iOS, but the iOS Simulator needs a Mac, and I use Windows.
-
-### State
-
-**Q: `watch` vs `read`?**
-> `watch` listens — inside `build`, the widget rebuilds on change. `read` reads once — in callbacks. `select` listens to one field only. *(MoodCart `screens/cart_screen.dart`)*
-
-**Q: How does one screen update another screen's badge?**
-> Both listen to the same bloc. MoodCart: an event → new CartState → every BlocBuilder rebuilds. MoodDrop: Accept → DeliveryBloc emits → the Active badge rebuilds. *(`blocs/cart_bloc.dart`, `blocs/delivery_bloc.dart`)*
-
-**Q: Why Bloc in MoodDrop and Cubit for login?**
-> The courier has several actions — accept, pick up, deliver — each a separate event, easy to test. Login is simple, a Cubit is enough.
-
-**Q: BlocListener vs BlocBuilder?**
-> Builder draws widgets; Listener does one-time actions like a SnackBar or navigation. Login uses BlocConsumer, which is both. *(`screens/login_screen.dart`)*
-
-### API, storage, security
-
-**Q: Why `as num` instead of `as double`?**
-> JSON numbers can be int or double; `as double` throws on `109`. `num` covers both, then `.toDouble()`. *(`models/product.dart`)*
-
-**Q: How are the three states handled?**
-> Loading → spinner; error and no data → message + Retry; data → list with RefreshIndicator. *(MoodCart `screens/cloud_screen.dart`, MoodDrop `providers/orders_feed_provider.dart`)*
-
-**Q: Why no white flash with dark mode?**
-> SharedPreferences is loaded before `runApp`, so the first frame already knows the theme. *(`main.dart`)*
-
-**Q: How are passwords stored?**
-> Never as text: a random salt + PBKDF2-SHA256 hash, 10,000 rounds; SQL uses `?` parameters. *(`services/user_repository.dart`)*
-
-**Q: Why not keep the session in SharedPreferences?**
-> It's a plain file, not encrypted. The session goes to flutter_secure_storage — Keychain / KeyStore. *(`services/session_store.dart`)*
-
-### MoodDrop
-
-**Q: How does the free order rule work?**
-> Each accepted order gets the next number from a counter saved on disk. `isFree(n) => n % 10 == 5`. *(`models/free_order_rule.dart`, `blocs/delivery_bloc.dart` → `_onAccept`)*
-
-**Q: How do you get two API requests at once?**
-> `Future.wait` runs `/carts` and `/users` in parallel, then joins each cart with its user. *(`services/api_service.dart`)*
-
-**Q: How is delivery proven?**
-> `image_picker` takes the photo, `geolocator` adds coordinates; both are saved with the order. Denied permission forever → a Settings button. *(`screens/delivery_proof_screen.dart`)*
-
-**Q: What would you improve next?**
-> Firebase Authentication with security rules per user, and push notifications through Cloud Messaging so the courier gets orders even when the app is closed.
-
----
-
-## 5. Есте сақтайтын сандар
-
-**2** қосымша · **1** Firebase · **~1 с** тапсырыс жету уақыты · **94** тест (69 + 25) · **27** экран · **0** overflow / analyzer ескертуі · **#5, #15, #25** тегін
+## Есте сақтайтын сандар
+**2** қосымша · **~1 с** тапсырыс жету уақыты · **94** тест (69 + 25) · **0** overflow · **0** analyzer ескертуі · **#5, #15, #25** тегін
